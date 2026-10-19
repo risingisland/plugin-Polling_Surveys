@@ -10,7 +10,7 @@ $db = gsps_get_db();
 <div id="gsps-app">
     <div class="gsps-header-bar">
         <div>
-            <h2><?= i18n_r(GSPS_SLUG . '/lang_Plugin_Title') ?></h2>
+            <h3><svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle" width="1.2em" height="1.2em" viewBox="0 0 20 20"><path d="M0 0h20v20H0z" fill="none"/><path fill="#4172d2" d="M12.854 9.854a.5.5 0 0 0-.708-.708L9 12.293l-1.146-1.147a.5.5 0 0 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0zM8.5 2a1.5 1.5 0 0 0-1.415 1H5.5A1.5 1.5 0 0 0 4 4.5v12A1.5 1.5 0 0 0 5.5 18h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 14.5 3h-1.585A1.5 1.5 0 0 0 11.5 2zM8 3.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M5.5 4h1.585A1.5 1.5 0 0 0 8.5 5h3a1.5 1.5 0 0 0 1.415-1H14.5a.5.5 0 0 1 .5.5v12a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-12a.5.5 0 0 1 .5-.5"/></svg> <?= i18n_r(GSPS_SLUG . '/lang_Results') ?></h3>
             <p class="gsps-header-subtitle">Analytics, response summaries, and live data telemetry.</p>
         </div>
         <div class="gsps-nav-links">

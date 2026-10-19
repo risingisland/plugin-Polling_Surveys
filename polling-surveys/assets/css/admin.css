@@ -148,7 +148,7 @@
 }
 
 #gsps-app .gsps-metric-card.gsps-colored{
-	background: var(--gsps-primary-light) !important;
+	background: #f1f5f9 !important;
 }
 
 #gsps-app .gsps-metric-num {
@@ -407,7 +407,7 @@
     color: #ffffff !important;
 }
 
-#gsps-app .gsps-btn-secondary {
+#gsps-app a.gsps-btn-secondary {
     background: #ffffff !important;
     border-color: #cbd5e1 !important;
     color: #334155 !important;

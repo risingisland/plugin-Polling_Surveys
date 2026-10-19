@@ -244,7 +244,7 @@ foreach ($survey['questions'] as $q) {
 
                     <div style="margin-top:1.5rem;">
                         <input type="submit" name="save_survey" class="gsps-btn gsps-btn-primary" value="<?= i18n_r(GSPS_SLUG . '/lang_Save') ?>" style="width:100%;">
-						<a href="load.php?id=<?= GSPS_SLUG ?>&view=surveys" class="gsps-btn gsps-btn-secondary" style="width:100%; margin-top:10px"><?= i18n_r(GSPS_SLUG . '/lang_Cancel') ?></a>
+                        <a href="load.php?id=<?= GSPS_SLUG ?>&view=surveys" class="gsps-btn gsps-btn-secondary" style="width:100%; margin-top:10px"><?= i18n_r(GSPS_SLUG . '/lang_Cancel') ?></a>
                     </div>
                 </div>
             </div>
@@ -252,7 +252,7 @@ foreach ($survey['questions'] as $q) {
     </form>
 </div>
 
-<!-- Modal Container (Hidden by default, controlled via CSS class 'gsps-modal-open') -->
+<!-- Modal Container -->
 <div id="gsps-q-modal" class="gsps-modal-backdrop" onclick="if(event.target===this) gspsCloseQuestionModal();">
     <div class="gsps-modal-content">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
@@ -301,7 +301,7 @@ foreach ($survey['questions'] as $q) {
         </div>
 
         <!-- Dynamic Numeric Limits -->
-        <div id="gsps-qmodal-numeric-wrap" class="gsps-field-row" style="display:none;">
+        <div id="gsps-qmodal-numeric-wrap" class="gsps-field-row gsps-field-hidden" style="display:none;">
             <div class="gsps-field" style="flex:1;">
                 <label>Min Value</label>
                 <input type="number" id="gsps-qminval-input" class="gsps-input">
@@ -313,7 +313,7 @@ foreach ($survey['questions'] as $q) {
         </div>
 
         <!-- Dynamic Text Limits -->
-        <div id="gsps-qmodal-length-wrap" class="gsps-field-row" style="display:none;">
+        <div id="gsps-qmodal-length-wrap" class="gsps-field-row gsps-field-hidden" style="display:none;">
             <div class="gsps-field" style="flex:1;">
                 <label>Min Length</label>
                 <input type="number" id="gsps-qminlen-input" class="gsps-input">
@@ -325,7 +325,7 @@ foreach ($survey['questions'] as $q) {
         </div>
 
         <!-- Dynamic Scale Config -->
-        <div id="gsps-qmodal-scale-wrap" class="gsps-field-row" style="display:none;">
+        <div id="gsps-qmodal-scale-wrap" class="gsps-field-row gsps-field-hidden" style="display:none;">
             <div class="gsps-field" style="flex:1;">
                 <label>Scale Steps</label>
                 <select id="gsps-qscale-steps" class="gsps-select">

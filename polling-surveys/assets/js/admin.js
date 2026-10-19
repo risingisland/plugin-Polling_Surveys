@@ -4,6 +4,7 @@
 
 let gspsQuestionStore = [];
 let editingQuestionIdx = -1;
+let dragSourceIdx = null;
 
 document.addEventListener('DOMContentLoaded', function () {
     const jsonField = document.getElementById('gsps-questions-json');
@@ -16,10 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Always ensure modal is closed on page load
     gspsCloseQuestionModal();
 
-    // Keyboard 'Escape' closes modal
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.keyCode === 27) {
             gspsCloseQuestionModal();
@@ -27,7 +26,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-// Copy shortcode pill handler
 function gspsCopyCode(el) {
     const text = el.innerText.trim();
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -49,7 +47,6 @@ function gspsCopyCode(el) {
     }
 }
 
-// Poll Option row management
 function gspsAddOptionRow() {
     const container = document.getElementById('gsps-poll-options-box');
     if (!container) return;
@@ -73,7 +70,6 @@ function gspsRemoveOptionRow(btn) {
     btn.closest('.gsps-option-row').remove();
 }
 
-// Survey Question Builder Handlers
 function gspsRenderQuestionList() {
     const container = document.getElementById('gsps-questions-container');
     if (!container) return;
@@ -87,20 +83,59 @@ function gspsRenderQuestionList() {
     gspsQuestionStore.forEach((q, idx) => {
         const item = document.createElement('div');
         item.className = 'gsps-q-item';
+        item.setAttribute('draggable', 'true');
+        item.dataset.index = idx;
+
         item.innerHTML = `
-            <div style="flex:1;min-width:0;margin-right:12px;">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="color:#0f172a;font-size:0.95rem;">#${idx + 1}. ${escapeHtml(q.text)}</strong>
-                    <span class="gsps-badge" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">${escapeHtml(q.type)}</span>
-                    ${q.required ? '<span style="color:#dc2626;font-size:0.8rem;font-weight:700;">* Required</span>' : ''}
+            <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
+                <span class="gsps-drag-handle" title="Drag to reorder">&#9776;</span>
+                <div style="flex:1;min-width:0;margin-right:12px;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong style="color:#0f172a;font-size:0.95rem;">#${idx + 1}. ${escapeHtml(q.text)}</strong>
+                        <span class="gsps-badge" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">${escapeHtml(q.type)}</span>
+                        ${q.required ? '<span style="color:#dc2626;font-size:0.8rem;font-weight:700;">* Required</span>' : ''}
+                    </div>
+                    ${q.help_text ? `<div style="font-size:0.82rem;color:#64748b;margin-top:4px;">${escapeHtml(q.help_text)}</div>` : ''}
                 </div>
-                ${q.help_text ? `<div style="font-size:0.82rem;color:#64748b;margin-top:4px;">${escapeHtml(q.help_text)}</div>` : ''}
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
                 <button type="button" class="gsps-btn gsps-btn-secondary gsps-btn-sm" onclick="gspsEditQuestion(${idx})">Edit</button>
                 <button type="button" class="gsps-btn gsps-btn-danger gsps-btn-sm" onclick="gspsDeleteQuestion(${idx})">&times;</button>
             </div>
         `;
+
+        item.addEventListener('dragstart', function(e) {
+            dragSourceIdx = idx;
+            e.dataTransfer.effectAllowed = 'move';
+            item.classList.add('gsps-dragging');
+        });
+
+        item.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            item.classList.add('gsps-drag-over');
+        });
+
+        item.addEventListener('dragleave', function() {
+            item.classList.remove('gsps-drag-over');
+        });
+
+        item.addEventListener('drop', function(e) {
+            e.stopPropagation();
+            item.classList.remove('gsps-drag-over');
+            if (dragSourceIdx !== null && dragSourceIdx !== idx) {
+                const movedItem = gspsQuestionStore.splice(dragSourceIdx, 1)[0];
+                gspsQuestionStore.splice(idx, 0, movedItem);
+                gspsRenderQuestionList();
+            }
+        });
+
+        item.addEventListener('dragend', function() {
+            item.classList.remove('gsps-dragging');
+            document.querySelectorAll('.gsps-q-item').forEach(el => el.classList.remove('gsps-drag-over'));
+            dragSourceIdx = null;
+        });
+
         container.appendChild(item);
     });
 
@@ -171,10 +206,27 @@ function gspsHandleQTypeChange(type) {
     const lenWrap = document.getElementById('gsps-qmodal-length-wrap');
     const scaWrap = document.getElementById('gsps-qmodal-scale-wrap');
 
-    optWrap.style.display = ['radio', 'checkbox', 'select'].includes(type) ? 'block' : 'none';
-    numWrap.style.display = (type === 'numeric') ? 'flex' : 'none';
-    lenWrap.style.display = ['text', 'textarea'].includes(type) ? 'flex' : 'none';
-    scaWrap.style.display = ['rating', 'star', 'linear_scale'].includes(type) ? 'flex' : 'none';
+    const showOpts = ['radio', 'checkbox', 'select'].includes(type);
+    const showNum  = (type === 'numeric');
+    const showLen  = ['text', 'textarea'].includes(type);
+    const showSca  = ['rating', 'star', 'linear_scale'].includes(type);
+
+    if (optWrap) {
+        optWrap.classList.toggle('gsps-field-hidden', !showOpts);
+        optWrap.style.display = showOpts ? 'block' : 'none';
+    }
+    if (numWrap) {
+        numWrap.classList.toggle('gsps-field-hidden', !showNum);
+        numWrap.style.display = showNum ? 'flex' : 'none';
+    }
+    if (lenWrap) {
+        lenWrap.classList.toggle('gsps-field-hidden', !showLen);
+        lenWrap.style.display = showLen ? 'flex' : 'none';
+    }
+    if (scaWrap) {
+        scaWrap.classList.toggle('gsps-field-hidden', !showSca);
+        scaWrap.style.display = showSca ? 'flex' : 'none';
+    }
 }
 
 function gspsSaveQuestionFromModal() {

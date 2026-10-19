@@ -1,132 +1,312 @@
 :root {
-    --gsps-primary: #2563eb;
-    --gsps-primary-hover: #1d4ed8;
+    --gsps-primary: #0284c7;
+    --gsps-primary-hover: #0369a1;
     --gsps-bg: #ffffff;
-    --gsps-text: #1f2937;
-    --gsps-border: #e5e7eb;
+    --gsps-text: #0f172a;
+    --gsps-muted: #64748b;
+    --gsps-border: #cbd5e1;
     --gsps-radius: 8px;
     --gsps-max-width: 680px;
+    --gsps-star-color: #cbd5e1;
+    --gsps-star-active: #f59e0b;
 }
 
 .gsps-container {
     max-width: var(--gsps-max-width);
     margin: 1.5rem auto;
-    padding: 1.5rem;
+    padding: 1.75rem;
     background: var(--gsps-bg);
     border: 1px solid var(--gsps-border);
     border-radius: var(--gsps-radius);
     color: var(--gsps-text);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.gsps-container * {
     box-sizing: border-box;
 }
 
 .gsps-title {
     margin-top: 0;
     margin-bottom: 0.5rem;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gsps-text);
 }
 
 .gsps-desc, .gsps-intro {
     font-size: 0.95rem;
-    color: #4b5563;
+    color: var(--gsps-muted);
     margin-bottom: 1.25rem;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .gsps-notice {
     padding: 0.85rem 1rem;
-    border-radius: var(--gsps-radius);
-    margin-bottom: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
     font-size: 0.95rem;
+    line-height: 1.5;
 }
-.gsps-notice-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-.gsps-notice-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.gsps-notice-info    { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.gsps-notice-warn    { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
 .gsps-notice-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
 
 .gsps-choice-item {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     margin-bottom: 0.65rem;
     cursor: pointer;
+    font-size: 0.95rem;
 }
 
 .gsps-question-block {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--gsps-border);
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+.gsps-question-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .gsps-question-label {
     display: block;
     font-weight: 600;
-    margin-bottom: 0.35rem;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
 }
 
-.gsps-req { color: #dc2626; margin-left: 2px; }
-.gsps-help-text { font-size: 0.85rem; color: #6b7280; margin-bottom: 0.5rem; }
+.gsps-q-num { color: var(--gsps-primary); margin-right: 2px; }
+.gsps-req   { color: #dc2626; margin-left: 2px; }
+.gsps-help-text { font-size: 0.85rem; color: var(--gsps-muted); margin-bottom: 0.75rem; }
 
-.gsps-control-input, .gsps-control-select, .gsps-control-textarea {
+.gsps-control-input, 
+.gsps-control-select, 
+.gsps-control-textarea {
     width: 100%;
-    padding: 0.5rem 0.75rem;
+    padding: 0.6rem 0.85rem;
     border: 1px solid var(--gsps-border);
-    border-radius: 4px;
-    box-sizing: border-box;
+    border-radius: 6px;
     font-family: inherit;
     font-size: 0.95rem;
+    color: var(--gsps-text);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.gsps-control-input:focus, .gsps-control-select:focus, .gsps-control-textarea:focus {
-    outline: none;
+.gsps-control-input:focus, 
+.gsps-control-select:focus, 
+.gsps-control-textarea:focus {
     border-color: var(--gsps-primary);
-    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
 }
 
 .gsps-btn-primary {
     background: var(--gsps-primary);
     color: #ffffff;
     border: none;
-    padding: 0.6rem 1.25rem;
+    padding: 0.65rem 1.4rem;
     font-size: 0.95rem;
-    font-weight: 500;
-    border-radius: 4px;
+    font-weight: 600;
+    border-radius: 6px;
     cursor: pointer;
     transition: background 0.15s ease;
 }
-
 .gsps-btn-primary:hover {
     background: var(--gsps-primary-hover);
 }
 
-.gsps-progress-bar {
-    background: #f3f4f6;
-    height: 12px;
-    border-radius: 6px;
-    overflow: hidden;
-    margin: 0.25rem 0 0.75rem;
-}
-
-.gsps-progress-fill {
-    background: var(--gsps-primary);
-    height: 100%;
-    transition: width 0.4s ease;
-}
-
-.gsps-scale-wrapper {
+.gsps-radio-row {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    gap: 1.5rem;
 }
 
-.gsps-scale-items {
-    display: flex;
+/* ── 1. Rating Scale (Numeric Badges) ─────────────────────────────────── */
+.gsps-rating-scale-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 100%;
     gap: 0.5rem;
 }
 
-.gsps-scale-item {
+.gsps-rating-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.gsps-rating-badge {
+    cursor: pointer;
+    user-select: none;
+}
+
+.gsps-rating-badge input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gsps-rating-badge span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 10px;
+    border: 1.5px solid var(--gsps-border);
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: #334155;
+    transition: all 0.15s ease;
+}
+
+.gsps-rating-badge:hover span {
+    border-color: var(--gsps-primary);
+    color: var(--gsps-primary);
+    background: #f0f9ff;
+}
+
+.gsps-rating-badge input:checked + span {
+    background: var(--gsps-primary);
+    border-color: var(--gsps-primary);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+}
+
+.gsps-rating-badge input:focus-visible + span {
+    outline: 2px solid var(--gsps-primary);
+    outline-offset: 2px;
+}
+
+.gsps-scale-ends {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.82rem;
+    color: var(--gsps-muted);
+    font-weight: 500;
+    padding: 0 4px;
+}
+
+/* -- 2. Star Rating (Interactive Gold Stars) --------------------------- */
+.gsps-stars-rating-wrap {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+}
+
+.gsps-star-label {
+    cursor: pointer;
+    position: relative;
+    padding: 2px;
+}
+
+.gsps-star-label input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gsps-star-icon {
+    width: 32px;
+    height: 32px;
+    fill: var(--gsps-star-color);
+    transition: fill 0.15s ease, transform 0.1s ease;
+}
+
+.gsps-star-label:hover .gsps-star-icon,
+.gsps-star-label:hover ~ .gsps-star-label .gsps-star-icon {
+    fill: var(--gsps-star-active);
+    transform: scale(1.1);
+}
+
+.gsps-star-label input:checked ~ .gsps-star-icon,
+.gsps-star-label:has(input:checked) .gsps-star-icon,
+.gsps-star-label:has(input:checked) ~ .gsps-star-label .gsps-star-icon {
+    fill: var(--gsps-star-active);
+}
+
+/* -- 3. Linear Scale (Gauge Bar with Steps) ---------------------------- */
+.gsps-linear-scale-container {
+    background: #f8fafc;
+    border: 1px solid var(--gsps-border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem 1rem;
+    margin-top: 0.5rem;
+}
+
+.gsps-linear-track {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.gsps-linear-track::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    right: 15px;
+    height: 3px;
+    background: #cbd5e1;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.gsps-linear-node {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.25rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.gsps-linear-node input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gsps-linear-bullet {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    transition: all 0.15s ease;
+}
+
+.gsps-linear-node:hover .gsps-linear-bullet {
+    border-color: var(--gsps-primary);
+    transform: scale(1.15);
+}
+
+.gsps-linear-node input:checked + .gsps-linear-bullet {
+    background: var(--gsps-primary);
+    border-color: var(--gsps-primary);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+}
+
+.gsps-linear-node input:focus-visible + .gsps-linear-bullet {
+    outline: 2px solid var(--gsps-primary);
+    outline-offset: 2px;
 }

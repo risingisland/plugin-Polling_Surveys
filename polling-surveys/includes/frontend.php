@@ -2,12 +2,10 @@
 if (!defined('IN_GS')) { die('You cannot load this page directly.'); }
 
 function gsps_shortcode_filter($content) {
-    // Match {poll:123}
     $content = preg_replace_callback('/\{poll:(\d+)\}/i', function($m) {
         return gsps_render_poll((int)$m[1]);
     }, $content);
 
-    // Match {survey:123}
     $content = preg_replace_callback('/\{survey:(\d+)\}/i', function($m) {
         return gsps_render_survey((int)$m[1]);
     }, $content);
@@ -15,7 +13,6 @@ function gsps_shortcode_filter($content) {
     return $content;
 }
 
-// Direct PHP theme helper functions
 function get_poll($id) { echo gsps_render_poll((int)$id); }
 function get_survey($id) { echo gsps_render_survey((int)$id); }
 
@@ -61,39 +58,33 @@ function gsps_render_poll($poll_id) {
                 foreach ($poll['options'] as $opt):
                     $pct = ($total_votes > 0) ? round(($opt['votes'] / $total_votes) * 100, 1) : 0;
                 ?>
-                <div class="gsps-result-row">
-                    <div class="gsps-result-label">
+                <div class="gsps-result-row" style="margin-bottom:0.75rem;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem;font-size:0.95rem;">
                         <span><?= htmlspecialchars($opt['option_text']) ?></span>
-                        <span class="gsps-result-val"><?= $opt['votes'] ?> (<?= $pct ?>%)</span>
+                        <span style="font-weight:700;color:var(--gsps-primary);"><?= $opt['votes'] ?> (<?= $pct ?>%)</span>
                     </div>
-                    <div class="gsps-progress-bar" role="progressbar" aria-valuenow="<?= $pct ?>" aria-valuemin="0" aria-valuemax="100">
-                        <div class="gsps-progress-fill" style="width: <?= $pct ?>%;"></div>
+                    <div style="height:10px;background:#e2e8f0;border-radius:9999px;overflow:hidden;">
+                        <div style="height:100%;background:var(--gsps-primary);border-radius:9999px;width:<?= $pct ?>%;"></div>
                     </div>
                 </div>
                 <?php endforeach; ?>
-                <div class="gsps-total-votes"><?= i18n_r(GSPS_SLUG . '/lang_Total_Votes') ?>: <?= $total_votes ?></div>
-                <?php if ($poll['effective_status'] === 'closed'): ?>
-                    <p class="gsps-status-tag gsps-tag-closed"><?= i18n_r(GSPS_SLUG . '/lang_Status_Closed') ?></p>
-                <?php endif; ?>
+                <div style="margin-top:1rem;font-size:0.9rem;color:var(--gsps-muted);"><?= i18n_r(GSPS_SLUG . '/lang_Total_Votes') ?>: <?= $total_votes ?></div>
             </div>
         <?php else: ?>
             <form class="gsps-form gsps-poll-form" method="POST" action="?gsps_action=vote_poll">
                 <input type="hidden" name="poll_id" value="<?= $poll['id'] ?>">
                 <input type="hidden" name="gsps_token" value="<?= gsps_get_token('vote_poll_' . $poll['id']) ?>">
-                <div class="gsps-options-list">
+                <div class="gsps-options-list" style="margin-bottom:1.25rem;">
                     <?php foreach ($poll['options'] as $opt): ?>
                     <label class="gsps-choice-item">
                         <input type="<?= $poll['allow_multiple'] ? 'checkbox' : 'radio' ?>" 
                                name="options[]" 
-                               value="<?= $opt['id'] ?>"
-                               class="gsps-input-control">
-                        <span class="gsps-choice-text"><?= htmlspecialchars($opt['option_text']) ?></span>
+                               value="<?= $opt['id'] ?>">
+                        <span><?= htmlspecialchars($opt['option_text']) ?></span>
                     </label>
                     <?php endforeach; ?>
                 </div>
-                <div class="gsps-actions">
-                    <button type="submit" class="gsps-btn gsps-btn-primary"><?= i18n_r(GSPS_SLUG . '/lang_Btn_Submit_Vote') ?></button>
-                </div>
+                <button type="submit" class="gsps-btn-primary"><?= i18n_r(GSPS_SLUG . '/lang_Btn_Submit_Vote') ?></button>
             </form>
         <?php endif; ?>
     </div>
@@ -142,6 +133,7 @@ function gsps_render_survey($survey_id) {
                     foreach ($survey['questions'] as $q): 
                         $req_attr = $q['is_required'] ? 'required' : '';
                         $req_mark = $q['is_required'] ? '<span class="gsps-req" aria-hidden="true">*</span>' : '';
+                        $steps = $q['rating_steps'] > 0 ? (int)$q['rating_steps'] : 5;
                     ?>
                     <div class="gsps-question-block" data-qid="<?= $q['id'] ?>">
                         <label class="gsps-question-label">
@@ -210,25 +202,55 @@ function gsps_render_survey($survey_id) {
                                     </label>
                                 </div>
 
-                            <?php elseif (in_array($q['question_type'], ['rating', 'star', 'linear_scale'], true)): ?>
-                                <div class="gsps-scale-wrapper">
-                                    <?php if (!empty($q['rating_low_label'])): ?>
-                                        <span class="gsps-scale-tag"><?= htmlspecialchars($q['rating_low_label']) ?></span>
-                                    <?php endif; ?>
-                                    <div class="gsps-scale-items">
-                                        <?php 
-                                        $steps = $q['rating_steps'] > 0 ? (int)$q['rating_steps'] : 5;
-                                        for ($s = 1; $s <= $steps; $s++): 
-                                        ?>
-                                        <label class="gsps-scale-item">
+                            <!-- 1. Rating Scale (Numeric Badges) -->
+                            <?php elseif ($q['question_type'] === 'rating'): ?>
+                                <div class="gsps-rating-scale-wrap">
+                                    <div class="gsps-rating-badges">
+                                        <?php for ($s = 1; $s <= $steps; $s++): ?>
+                                        <label class="gsps-rating-badge">
                                             <input type="radio" name="answers[<?= $q['id'] ?>]" value="<?= $s ?>" <?= $req_attr ?>>
-                                            <span class="gsps-scale-num"><?= $s ?></span>
+                                            <span><?= $s ?></span>
                                         </label>
                                         <?php endfor; ?>
                                     </div>
-                                    <?php if (!empty($q['rating_high_label'])): ?>
-                                        <span class="gsps-scale-tag"><?= htmlspecialchars($q['rating_high_label']) ?></span>
+                                    <?php if (!empty($q['rating_low_label']) || !empty($q['rating_high_label'])): ?>
+                                    <div class="gsps-scale-ends">
+                                        <span><?= htmlspecialchars($q['rating_low_label']) ?></span>
+                                        <span><?= htmlspecialchars($q['rating_high_label']) ?></span>
+                                    </div>
                                     <?php endif; ?>
+                                </div>
+
+                            <!-- 2. Star Rating (Interactive Stars) -->
+                            <?php elseif ($q['question_type'] === 'star'): ?>
+                                <div class="gsps-stars-rating-wrap">
+                                    <?php for ($s = $steps; $s >= 1; $s--): ?>
+                                    <label class="gsps-star-label" title="<?= $s ?> Star<?= $s > 1 ? 's' : '' ?>">
+                                        <input type="radio" name="answers[<?= $q['id'] ?>]" value="<?= $s ?>" <?= $req_attr ?>>
+                                        <svg class="gsps-star-icon" viewBox="0 0 24 24">
+                                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                        </svg>
+                                    </label>
+                                    <?php endfor; ?>
+                                </div>
+
+                            <!-- 3. Linear Scale (Node Gauge Bar) -->
+                            <?php elseif ($q['question_type'] === 'linear_scale'): ?>
+                                <div class="gsps-linear-scale-container">
+                                    <?php if (!empty($q['rating_low_label']) || !empty($q['rating_high_label'])): ?>
+                                    <div class="gsps-scale-ends">
+                                        <span><?= htmlspecialchars($q['rating_low_label']) ?></span>
+                                        <span><?= htmlspecialchars($q['rating_high_label']) ?></span>
+                                    </div>
+                                    <?php endif; ?>
+                                    <div class="gsps-linear-track">
+                                        <?php for ($s = 1; $s <= $steps; $s++): ?>
+                                        <label class="gsps-linear-node">
+                                            <input type="radio" name="answers[<?= $q['id'] ?>]" value="<?= $s ?>" <?= $req_attr ?>>
+                                            <span class="gsps-linear-bullet"><?= $s ?></span>
+                                        </label>
+                                        <?php endfor; ?>
+                                    </div>
                                 </div>
 
                             <?php elseif ($q['question_type'] === 'date'): ?>
@@ -239,8 +261,8 @@ function gsps_render_survey($survey_id) {
                     <?php endforeach; ?>
                 </div>
 
-                <div class="gsps-actions">
-                    <button type="submit" class="gsps-btn gsps-btn-primary"><?= i18n_r(GSPS_SLUG . '/lang_Btn_Submit_Survey') ?></button>
+                <div style="margin-top:1.5rem;">
+                    <button type="submit" class="gsps-btn-primary"><?= i18n_r(GSPS_SLUG . '/lang_Btn_Submit_Survey') ?></button>
                 </div>
             </form>
         <?php endif; ?>

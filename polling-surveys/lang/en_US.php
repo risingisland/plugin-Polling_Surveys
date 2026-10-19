@@ -1,0 +1,78 @@
+<?php
+$i18n = [
+    'lang_Plugin_Title'               => 'Polling & Questionnaire Surveys',
+    'lang_Plugin_Desc'                => 'Manage multi-question surveys and interactive polls with SQLite storage.',
+    'lang_Nav_Menu'                   => 'Polls & Surveys',
+    'lang_Dashboard'                  => 'Dashboard',
+    'lang_Polls'                      => 'Polls',
+    'lang_Surveys'                    => 'Surveys',
+    'lang_Results'                    => 'Results',
+    'lang_Settings'                   => 'Settings',
+    'lang_Survey_Submissions'         => 'Survey Submissions',
+    'lang_Quick_Management'           => 'Quick Management',
+    'lang_QM_Info'                    => 'Create new activities or embed existing polls and questionnaires directly into your pages using shortcodes.',
+    
+    // Status
+    'lang_Status_Draft'               => 'Draft',
+    'lang_Status_Scheduled'           => 'Scheduled',
+    'lang_Status_Active'              => 'Active',
+    'lang_Status_Closed'              => 'Closed',
+    'lang_Status_Archived'            => 'Archived',
+    
+    // Actions
+    'lang_Create_Poll'                => 'Create Poll',
+    'lang_Edit_Poll'                  => 'Edit',
+    'lang_Create_Survey'              => 'Create Survey',
+    'lang_Edit_Survey'                => 'Edit',
+    'lang_Delete'                     => 'Delete',
+    'lang_Save'                       => 'Save Changes',
+    'lang_Cancel'                     => 'Cancel',
+    'lang_Close'                      => 'Close',
+    'lang_Reopen'                     => 'Reopen',
+    'lang_Export_CSV'                 => 'Export CSV',
+    'lang_Confirm_Delete'             => 'Are you sure you want to delete this record? This action cannot be undone.',
+    
+    // Frontend
+    'lang_Btn_Submit_Vote'            => 'Submit Vote',
+    'lang_Btn_Submit_Survey'          => 'Submit Survey',
+    'lang_Total_Votes'                => 'Total votes',
+    'lang_Poll_Opens_Soon'            => 'This poll has not opened yet.',
+    'lang_Poll_Is_Closed'             => 'This poll is closed.',
+    'lang_Survey_Opens_Soon'          => 'This survey is not open yet.',
+    'lang_Survey_Is_Closed'           => 'This survey is now closed.',
+    'lang_Survey_Default_Completed'   => 'Thank you! Your survey responses have been recorded.',
+    'lang_Yes'                        => 'Yes',
+    'lang_No'                         => 'No',
+    'lang_Select_Placeholder'         => '-- Please select an option --',
+
+    // Errors
+    'lang_Err_No_SQLite_Driver'       => 'PDO SQLite extension is not loaded in PHP.',
+    'lang_Err_Db_Dir_Not_Writable'    => 'Data directory is not writable',
+    'lang_Err_Poll_Not_Found'         => 'Requested poll was not found.',
+    'lang_Err_Poll_Not_Active'        => 'This poll is currently not accepting votes.',
+    'lang_Err_Already_Voted'          => 'You have already submitted your response.',
+    'lang_Err_Select_Option'          => 'Please select at least one option.',
+    'lang_Err_Single_Only'            => 'Multiple selections are not allowed for this poll.',
+    'lang_Err_Max_Choices_Exceeded'   => 'You have selected more choices than allowed.',
+    'lang_Err_Invalid_Option'         => 'Invalid option selected.',
+    'lang_Err_Rate_Limit'             => 'Too many submissions. Please wait a moment and try again.',
+    'lang_Err_Vote_Save'              => 'Error recording your vote',
+    'lang_Err_Survey_Not_Found'       => 'Survey not found.',
+    'lang_Err_Survey_Not_Active'      => 'This survey is not currently accepting answers.',
+    'lang_Err_Survey_Already_Submitted'=> 'You have already submitted this questionnaire.',
+    'lang_Err_Req_Question'           => 'Please answer the required question: "%s"',
+    'lang_Err_Min_Length'             => 'Answer for "%s" must be at least %d characters.',
+    'lang_Err_Max_Length'             => 'Answer for "%s" cannot exceed %d characters.',
+    'lang_Err_Invalid_Email'          => 'Please provide a valid email address for: "%s"',
+    'lang_Err_Invalid_Numeric'        => 'Please provide a valid numeric value for: "%s"',
+    'lang_Err_Min_Val'                => 'Value for "%s" cannot be less than %s.',
+    'lang_Err_Max_Val'                => 'Value for "%s" cannot exceed %s.',
+    'lang_Err_Invalid_Date'           => 'Please provide a valid date (YYYY-MM-DD) for: "%s"',
+    'lang_Err_Response_Save'          => 'Error recording survey response',
+    'lang_Err_Invalid_Security_Token' => 'Security token invalid or expired. Please refresh the page.',
+    'lang_Db_Error_Title'             => 'Database Initialization Error',
+
+    // Export CSV Headers
+    'lang_Header_Resp_ID'             => 'Response ID',
+    'lang_Header_Date'                => 'Submission Date (UTC)'
+];

@@ -1,0 +1,607 @@
+/* ==========================================================================
+   Polling & Surveys Plugin - Scoped Admin CSS
+   ========================================================================== */
+
+#gsps-app {
+    --gsps-primary: #0284c7;
+    --gsps-primary-hover: #0369a1;
+    --gsps-primary-light: #e0f2fe;
+    --gsps-bg: #f8fafc;
+    --gsps-card-bg: #ffffff;
+    --gsps-border: #cbd5e1;
+    --gsps-border-focus: #0284c7;
+    --gsps-text: #0f172a;
+    --gsps-muted: #64748b;
+    --gsps-radius: 8px;
+    --gsps-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --gsps-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: var(--gsps-text) !important;
+    margin: 1rem 0 3rem 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#gsps-app *,
+#gsps-app *::before,
+#gsps-app *::after {
+    box-sizing: border-box !important;
+}
+
+/* ── Typography & Header Resets ────────────────────────────────────────── */
+#gsps-app h2,
+#gsps-app h3,
+#gsps-app h4,
+#gsps-app h5 {
+    font-style: normal !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-shadow: none !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.3 !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+#gsps-app h2 { font-size: 1.55rem !important; }
+#gsps-app h3 { font-size: 1.25rem !important; }
+#gsps-app h4 { font-size: 1.05rem !important; }
+
+/* ── Header & Navigation ───────────────────────────────────────────────── */
+#gsps-app .gsps-header-bar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 1.5rem !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+}
+
+#gsps-app .gsps-header-subtitle {
+    margin: 4px 0 0 0 !important;
+    font-size: 0.9rem !important;
+    color: var(--gsps-muted) !important;
+}
+
+#gsps-app .gsps-nav-links {
+    display: flex !important;
+    gap: 0.35rem !important;
+    flex-wrap: wrap !important;
+}
+
+#gsps-app .gsps-nav-links a {
+    display: inline-block !important;
+    padding: 0.45rem 0.85rem !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    color: var(--gsps-muted) !important;
+    border-radius: var(--gsps-radius) !important;
+    background: transparent !important;
+    border: none !important;
+    transition: all 0.15s ease !important;
+}
+
+#gsps-app .gsps-nav-links a:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+#gsps-app .gsps-nav-links a.current {
+    background: var(--gsps-primary-light) !important;
+    color: var(--gsps-primary) !important;
+}
+
+/* ── Toolbar & Section Header ──────────────────────────────────────────── */
+#gsps-app .gsps-toolbar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 1.25rem !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+}
+
+/* ── Cards & Structure Panels ──────────────────────────────────────────── */
+#gsps-app .gsps-card {
+    background: var(--gsps-card-bg) !important;
+    border: 1px solid var(--gsps-border) !important;
+    border-radius: var(--gsps-radius) !important;
+    padding: 1.35rem !important;
+    box-shadow: var(--gsps-shadow-sm) !important;
+    margin-bottom: 1.25rem !important;
+}
+
+#gsps-app .gsps-card-flush {
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+#gsps-app .gsps-panel {
+    background: #ffffff !important;
+    border: 1px solid var(--gsps-border) !important;
+    border-radius: var(--gsps-radius) !important;
+    padding: 1.25rem !important;
+    box-shadow: var(--gsps-shadow-sm) !important;
+}
+
+/* ── Metrics Grid ──────────────────────────────────────────────────────── */
+#gsps-app .gsps-metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+#gsps-app .gsps-metric-card {
+    background: var(--gsps-card-bg) !important;
+    border: 1px solid var(--gsps-border) !important;
+    border-radius: var(--gsps-radius) !important;
+    padding: 1.15rem 1.25rem !important;
+    box-shadow: var(--gsps-shadow-sm) !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#gsps-app .gsps-metric-card.gsps-colored{
+	background: var(--gsps-primary-light) !important;
+}
+
+#gsps-app .gsps-metric-num {
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.03em !important;
+}
+
+#gsps-app .gsps-metric-label {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: var(--gsps-muted) !important;
+    margin-top: 0.4rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+/* ── Tables & Overflow Protection ──────────────────────────────────────── */
+#gsps-app .gsps-table-responsive {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+#gsps-app table.gsps-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 0.88rem !important;
+    margin: 0 !important;
+}
+
+#gsps-app table.gsps-table th {
+    background: #f8fafc !important;
+    color: var(--gsps-muted) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.05em !important;
+    padding: 0.75rem 0.85rem !important;
+    border-bottom: 1px solid var(--gsps-border) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+#gsps-app table.gsps-table td {
+    padding: 0.8rem 0.85rem !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    vertical-align: middle !important;
+    color: var(--gsps-text) !important;
+}
+
+#gsps-app table.gsps-table tbody tr:hover td {
+    background-color: #f8fafc !important;
+}
+
+#gsps-app .gsps-row-title {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    text-decoration: none !important;
+    font-size: 0.92rem !important;
+}
+
+#gsps-app .gsps-row-title:hover {
+    color: var(--gsps-primary) !important;
+}
+
+#gsps-app .gsps-meta-sub {
+    font-size: 0.78rem !important;
+    color: var(--gsps-muted) !important;
+    margin-top: 2px !important;
+}
+
+#gsps-app .gsps-empty-row {
+    text-align: center !important;
+    padding: 3rem 1.5rem !important;
+    color: var(--gsps-muted) !important;
+    font-size: 0.92rem !important;
+}
+
+/* ── Badges, Chips & Code Pills ────────────────────────────────────────── */
+#gsps-app .gsps-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0.18rem 0.5rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: capitalize !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+#gsps-app .gsps-badge-active    { background: #dcfce7 !important; color: #15803d !important; }
+#gsps-app .gsps-badge-draft     { background: #f1f5f9 !important; color: #475569 !important; }
+#gsps-app .gsps-badge-closed    { background: #fee2e2 !important; color: #b91c1c !important; }
+#gsps-app .gsps-badge-scheduled { background: #fef3c7 !important; color: #b45309 !important; }
+#gsps-app .gsps-badge-archived  { background: #e2e8f0 !important; color: #334155 !important; }
+
+#gsps-app .gsps-count-badge {
+    display: inline-block !important;
+    padding: 0.15rem 0.5rem !important;
+    background: #f1f5f9 !important;
+    border-radius: 5px !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    color: #334155 !important;
+}
+
+#gsps-app .gsps-code-pill {
+    display: inline-block !important;
+    padding: 0.15rem 0.45rem !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-size: 0.78rem !important;
+    color: #0f172a !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: background 0.15s ease !important;
+}
+
+#gsps-app .gsps-code-pill:hover {
+    background: #e2e8f0 !important;
+}
+
+/* ── Form Controls & Neutralized Core Inputs ──────────────────────────── */
+#gsps-app .gsps-field {
+    margin-bottom: 1.15rem !important;
+}
+
+#gsps-app .gsps-field label {
+    display: block !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    margin-bottom: 0.35rem !important;
+    text-shadow: none !important;
+}
+
+#gsps-app .gsps-field-row {
+    display: flex !important;
+    gap: 1rem !important;
+}
+
+#gsps-app input.gsps-input,
+#gsps-app select.gsps-select,
+#gsps-app textarea.gsps-textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    font-family: inherit !important;
+    font-size: 0.9rem !important;
+    color: var(--gsps-text) !important;
+    background: #ffffff !important;
+    border: 1px solid var(--gsps-border) !important;
+    border-radius: 6px !important;
+    padding: 0.55rem 0.75rem !important;
+    line-height: 1.5 !important;
+    outline: none !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+#gsps-app select.gsps-select {
+    padding-right: 2.25rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.65rem center !important;
+    background-size: 0.9rem 0.9rem !important;
+    cursor: pointer !important;
+}
+
+#gsps-app textarea.gsps-textarea {
+    resize: vertical !important;
+    min-height: 80px !important;
+}
+
+#gsps-app input.gsps-input:focus,
+#gsps-app select.gsps-select:focus,
+#gsps-app textarea.gsps-textarea:focus {
+    border-color: var(--gsps-border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
+}
+
+#gsps-app input[type="datetime-local"].gsps-input {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+}
+
+#gsps-app .gsps-checkbox-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    cursor: pointer !important;
+    font-weight: 500 !important;
+    color: var(--gsps-text) !important;
+    font-size: 0.88rem !important;
+}
+
+#gsps-app .gsps-checkbox-label input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    accent-color: var(--gsps-primary) !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+}
+
+/* ── Modern Buttons ────────────────────────────────────────────────────── */
+#gsps-app .gsps-btn,
+#gsps-app a.gsps-btn,
+#gsps-app input[type="submit"].gsps-btn,
+#gsps-app button.gsps-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    line-height: 1.25 !important;
+    text-shadow: none !important;
+    border: 1px solid transparent !important;
+    box-shadow: var(--gsps-shadow-sm) !important;
+    transition: all 0.15s ease !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    height: auto !important;
+}
+
+#gsps-app .gsps-btn-primary,
+#gsps-app input[type="submit"].gsps-btn-primary {
+    background: var(--gsps-primary) !important;
+    border-color: var(--gsps-primary) !important;
+    color: #ffffff !important;
+}
+#gsps-app .gsps-btn-primary:hover,
+#gsps-app input[type="submit"].gsps-btn-primary:hover {
+    background: var(--gsps-primary-hover) !important;
+    border-color: var(--gsps-primary-hover) !important;
+    color: #ffffff !important;
+}
+
+#gsps-app .gsps-btn-secondary {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+}
+#gsps-app .gsps-btn-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+#gsps-app .gsps-btn-danger {
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+    color: #ffffff !important;
+}
+#gsps-app .gsps-btn-danger:hover {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+#gsps-app .gsps-btn-sm {
+    padding: 0.28rem 0.55rem !important;
+    font-size: 0.78rem !important;
+}
+
+#gsps-app .gsps-btn-group {
+    display: inline-flex !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+}
+
+/* ── Two-Column Form Layout ────────────────────────────────────────────── */
+#gsps-app .gsps-form-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 310px !important;
+    gap: 1.5rem !important;
+    align-items: start !important;
+}
+
+@media (max-width: 960px) {
+    #gsps-app .gsps-form-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Questionnaire Builder Item Rows ───────────────────────────────────── */
+#gsps-app .gsps-questions-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    margin-top: 0.65rem !important;
+}
+
+#gsps-app .gsps-q-item {
+    background: #ffffff !important;
+    border: 1px solid var(--gsps-border) !important;
+    border-radius: var(--gsps-radius) !important;
+    padding: 0.85rem 1.1rem !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    box-shadow: var(--gsps-shadow-sm) !important;
+}
+
+#gsps-app .gsps-option-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+#gsps-app .gsps-drag-handle {
+    cursor: grab !important;
+    color: var(--gsps-muted) !important;
+    font-size: 1.1rem !important;
+    padding: 0 4px !important;
+}
+
+/* ── Results Telemetry & Distribution Bars ─────────────────────────────── */
+#gsps-app .gsps-results-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+}
+
+#gsps-app .gsps-result-item {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#gsps-app .gsps-result-label-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    margin-bottom: 0.35rem !important;
+}
+
+#gsps-app .gsps-result-name {
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    color: #1e293b !important;
+}
+
+#gsps-app .gsps-result-stats {
+    font-size: 0.82rem !important;
+    color: var(--gsps-muted) !important;
+}
+
+#gsps-app .gsps-pct-tag {
+    display: inline-block !important;
+    font-weight: 700 !important;
+    color: #0284c7 !important;
+    margin-left: 4px !important;
+}
+
+#gsps-app .gsps-progress-bar {
+    height: 10px !important;
+    background: #e2e8f0 !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+}
+
+#gsps-app .gsps-progress-fill {
+    height: 100% !important;
+    background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%) !important;
+    border-radius: 9999px !important;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+#gsps-app .gsps-text-answers-list {
+    margin: 0 !important;
+    padding-left: 1.25rem !important;
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+}
+
+#gsps-app .gsps-text-answers-list li {
+    margin-bottom: 0.35rem !important;
+    color: #334155 !important;
+}
+
+/* ── Modal Dialog System ─────────────────────────────────────────────────
+   CRITICAL: Do NOT use !important on display here so inline JS
+   can toggle display:none / display:flex cleanly.
+   ──────────────────────────────────────────────────────────────────────── */
+.gsps-modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.gsps-modal-backdrop.gsps-modal-open {
+    display: flex !important;
+}
+
+.gsps-modal-content {
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 1.75rem !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1) !important;
+    border: 1px solid #cbd5e1 !important;
+    box-sizing: border-box !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: #0f172a !important;
+}
+
+.gsps-modal-close-x {
+    background: transparent !important;
+    border: none !important;
+    font-size: 1.6rem !important;
+    line-height: 1 !important;
+    color: #64748b !important;
+    cursor: pointer !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    transition: all 0.15s ease !important;
+}
+
+.gsps-modal-close-x:hover {
+    color: #0f172a !important;
+    background: #f1f5f9 !important;
+}

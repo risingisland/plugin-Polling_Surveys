@@ -1,0 +1,78 @@
+<?php
+$i18n = [
+    'lang_Plugin_Title'               => 'Votaciones y Encuestas',
+    'lang_Plugin_Desc'                => 'Gestione cuestionarios y votaciones con almacenamiento SQLite.',
+    'lang_Nav_Menu'                   => 'Votaciones y Encuestas',
+    'lang_Dashboard'                  => 'Panel',
+    'lang_Polls'                      => 'Votaciones',
+    'lang_Surveys'                    => 'Encuestas',
+    'lang_Results'                    => 'Resultados',
+    'lang_Settings'                   => 'Configuración',
+    'lang_Survey_Submissions'         => 'Envío de encuestas',
+    'lang_Quick_Management'           => 'Gestión rápida',
+    'lang_QM_Info'                    => 'Crea nuevas actividades o inserta encuestas y cuestionarios ya existentes directamente en tus páginas mediante *shortcodes*.',
+    
+    // Estados
+    'lang_Status_Draft'               => 'Borrador',
+    'lang_Status_Scheduled'           => 'Programado',
+    'lang_Status_Active'              => 'Activo',
+    'lang_Status_Closed'              => 'Cerrado',
+    'lang_Status_Archived'            => 'Archivado',
+    
+    // Acciones
+    'lang_Create_Poll'                => 'Crear Votación',
+    'lang_Edit_Poll'                  => 'Editar',
+    'lang_Create_Survey'              => 'Crear Encuesta',
+    'lang_Edit_Survey'                => 'Editar',
+    'lang_Delete'                     => 'Eliminar',
+    'lang_Save'                       => 'Guardar Cambios',
+    'lang_Cancel'                     => 'Cancelar',
+    'lang_Close'                      => 'Cerrar',
+    'lang_Reopen'                     => 'Reabrir',
+    'lang_Export_CSV'                 => 'Exportar CSV',
+    'lang_Confirm_Delete'             => '¿Está seguro de eliminar este registro? Esta acción no se puede deshacer.',
+    
+    // Frontend
+    'lang_Btn_Submit_Vote'            => 'Emitir Voto',
+    'lang_Btn_Submit_Survey'          => 'Enviar Respuestas',
+    'lang_Total_Votes'                => 'Votos totales',
+    'lang_Poll_Opens_Soon'            => 'Esta votación aún no está abierta.',
+    'lang_Poll_Is_Closed'             => 'Esta votación está cerrada.',
+    'lang_Survey_Opens_Soon'          => 'Esta encuesta aún no está abierta.',
+    'lang_Survey_Is_Closed'           => 'Esta encuesta ha finalizado.',
+    'lang_Survey_Default_Completed'   => '¡Gracias! Sus respuestas han sido registradas correctamente.',
+    'lang_Yes'                        => 'Sí',
+    'lang_No'                         => 'No',
+    'lang_Select_Placeholder'         => '-- Por favor seleccione una opción --',
+
+    // Errores
+    'lang_Err_No_SQLite_Driver'       => 'El controlador PDO SQLite no está instalado en PHP.',
+    'lang_Err_Db_Dir_Not_Writable'    => 'El directorio de datos no tiene permisos de escritura',
+    'lang_Err_Poll_Not_Found'         => 'No se encontró la votación solicitada.',
+    'lang_Err_Poll_Not_Active'        => 'Esta votación no está aceptando votos actualmente.',
+    'lang_Err_Already_Voted'          => 'Ya ha enviado su voto anteriormente.',
+    'lang_Err_Select_Option'          => 'Por favor seleccione al menos una opción.',
+    'lang_Err_Single_Only'            => 'No se permiten selecciones múltiples en esta votación.',
+    'lang_Err_Max_Choices_Exceeded'   => 'Ha seleccionado más opciones de las permitidas.',
+    'lang_Err_Invalid_Option'         => 'La opción seleccionada no es válida.',
+    'lang_Err_Rate_Limit'             => 'Demasiados envíos seguidos. Espere unos momentos e intente de nuevo.',
+    'lang_Err_Vote_Save'              => 'Error al registrar su voto',
+    'lang_Err_Survey_Not_Found'       => 'Encuesta no encontrada.',
+    'lang_Err_Survey_Not_Active'      => 'Esta encuesta no está disponible actualmente.',
+    'lang_Err_Survey_Already_Submitted'=> 'Ya ha enviado sus respuestas a este cuestionario.',
+    'lang_Err_Req_Question'           => 'Por favor responda la pregunta obligatoria: "%s"',
+    'lang_Err_Min_Length'             => 'La respuesta para "%s" debe tener al menos %d caracteres.',
+    'lang_Err_Max_Length'             => 'La respuesta para "%s" no puede exceder %d caracteres.',
+    'lang_Err_Invalid_Email'          => 'Proporcione un correo electrónico válido para: "%s"',
+    'lang_Err_Invalid_Numeric'        => 'Proporcione un número válido para: "%s"',
+    'lang_Err_Min_Val'                => 'El valor de "%s" no puede ser menor que %s.',
+    'lang_Err_Max_Val'                => 'El valor de "%s" no puede superar %s.',
+    'lang_Err_Invalid_Date'           => 'Proporcione una fecha válida (AAAA-MM-DD) para: "%s"',
+    'lang_Err_Response_Save'          => 'Error al guardar la respuesta de la encuesta',
+    'lang_Err_Invalid_Security_Token' => 'Token de seguridad inválido o caducado. Recargue la página.',
+    'lang_Db_Error_Title'             => 'Error al Iniciar la Base de Datos SQLite',
+
+    // CSV Headers
+    'lang_Header_Resp_ID'             => 'ID de Respuesta',
+    'lang_Header_Date'                => 'Fecha de Envío (UTC)'
+];

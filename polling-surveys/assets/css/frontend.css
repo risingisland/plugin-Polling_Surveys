@@ -1,0 +1,132 @@
+:root {
+    --gsps-primary: #2563eb;
+    --gsps-primary-hover: #1d4ed8;
+    --gsps-bg: #ffffff;
+    --gsps-text: #1f2937;
+    --gsps-border: #e5e7eb;
+    --gsps-radius: 8px;
+    --gsps-max-width: 680px;
+}
+
+.gsps-container {
+    max-width: var(--gsps-max-width);
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: var(--gsps-bg);
+    border: 1px solid var(--gsps-border);
+    border-radius: var(--gsps-radius);
+    color: var(--gsps-text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.gsps-title {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.gsps-desc, .gsps-intro {
+    font-size: 0.95rem;
+    color: #4b5563;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+}
+
+.gsps-notice {
+    padding: 0.85rem 1rem;
+    border-radius: var(--gsps-radius);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+.gsps-notice-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.gsps-notice-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.gsps-notice-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+.gsps-choice-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    cursor: pointer;
+}
+
+.gsps-question-block {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gsps-border);
+}
+
+.gsps-question-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.gsps-req { color: #dc2626; margin-left: 2px; }
+.gsps-help-text { font-size: 0.85rem; color: #6b7280; margin-bottom: 0.5rem; }
+
+.gsps-control-input, .gsps-control-select, .gsps-control-textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--gsps-border);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.gsps-control-input:focus, .gsps-control-select:focus, .gsps-control-textarea:focus {
+    outline: none;
+    border-color: var(--gsps-primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.gsps-btn-primary {
+    background: var(--gsps-primary);
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.gsps-btn-primary:hover {
+    background: var(--gsps-primary-hover);
+}
+
+.gsps-progress-bar {
+    background: #f3f4f6;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0.25rem 0 0.75rem;
+}
+
+.gsps-progress-fill {
+    background: var(--gsps-primary);
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+.gsps-scale-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.gsps-scale-items {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.gsps-scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}

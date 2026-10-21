@@ -148,7 +148,7 @@ foreach ($survey['questions'] as $q) {
     <div class="gsps-header-bar">
         <div>
             <h3><svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path fill="#4172d2" d="M8 9.75A.75.75 0 0 1 8.75 9h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 8 9.75M9.75 12A1.75 1.75 0 0 0 8 13.75v2.5c0 .966.784 1.75 1.75 1.75h4.5A1.75 1.75 0 0 0 16 16.25v-2.5A1.75 1.75 0 0 0 14.25 12zm-.25 1.75a.25.25 0 0 1 .25-.25h4.5a.25.25 0 0 1 .25.25v2.5a.25.25 0 0 1-.25.25h-4.5a.25.25 0 0 1-.25-.25zM13.75 2a2.25 2.25 0 0 1 2.236 2.002V4h1.764A2.25 2.25 0 0 1 20 6.25v13.5A2.25 2.25 0 0 1 17.75 22H6.25A2.25 2.25 0 0 1 4 19.75V6.25A2.25 2.25 0 0 1 6.25 4h1.764a2.25 2.25 0 0 1 2.236-2zm2.245 2.096L16 4.25q0-.078-.005-.154M13.75 6.5h-3.5c-.78 0-1.467-.397-1.871-1H6.25a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75h11.5a.75.75 0 0 0 .75-.75V6.25a.75.75 0 0 0-.75-.75h-2.129c-.404.603-1.091 1-1.871 1m0-3h-3.5a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5"/></svg> <?= $survey_id > 0 ? i18n_r(GSPS_SLUG . '/lang_Surveys_Edit') : i18n_r(GSPS_SLUG . '/lang_Create_Survey') ?></h3>
-            <p class="gsps-header-subtitle">Build customized questionnaires, set restrictions, and manage scheduling.</p>
+            <p class="gsps-header-subtitle"><?= i18n_r(GSPS_SLUG . '/lang_Survey_Edit_Subtitle') ?></p>
         </div>
         <div class="gsps-nav-links">
             <a href="load.php?id=<?= GSPS_SLUG ?>&view=dashboard"><?= i18n_r(GSPS_SLUG . '/lang_Dashboard') ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none"/><path fill="currentColor" d="M5.75 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m.75 1.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M10.25 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m-1.5-.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M8 10.5A.75.75 0 1 0 8 9a.75.75 0 0 0 0 1.5M6.5 1a1.5 1.5 0 0 0-1.415 1H4.5A1.5 1.5 0 0 0 3 3.5v10A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 11.5 2h-.585A1.5 1.5 0 0 0 9.5 1zM6 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M4.5 3h.585A1.5 1.5 0 0 0 6.5 4h3a1.5 1.5 0 0 0 1.415-1h.585a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5"/></svg></a>
@@ -173,26 +173,26 @@ foreach ($survey['questions'] as $q) {
             <div class="gsps-col-main">
                 <div class="gsps-card">
                     <div class="gsps-field">
-                        <label>Survey Title *</label>
-                        <input type="text" name="title" class="gsps-input" value="<?= htmlspecialchars($survey['title']) ?>" placeholder="e.g. Website Satisfaction Survey" required>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Survey_Title') ?> *</label>
+                        <input type="text" name="title" class="gsps-input" value="<?= htmlspecialchars($survey['title']) ?>" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_Survey_Title') ?>" required>
                     </div>
 
                     <div class="gsps-field-row">
                         <div class="gsps-field" style="flex:1;">
-                            <label>Introduction / Instructions (Optional)</label>
-                            <textarea name="intro_text" class="gsps-textarea" rows="3" placeholder="Explain the survey goal to your visitors..."><?= htmlspecialchars($survey['intro_text']) ?></textarea>
+                            <label><?= i18n_r(GSPS_SLUG . '/lang_Intro_Instructions') ?></label>
+                            <textarea name="intro_text" class="gsps-textarea" rows="3" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_Intro_Text') ?>"><?= htmlspecialchars($survey['intro_text']) ?></textarea>
                         </div>
                         <div class="gsps-field" style="flex:1;">
-                            <label>Completion Message</label>
-                            <textarea name="completion_msg" class="gsps-textarea" rows="3" placeholder="Thank you message..."><?= htmlspecialchars($survey['completion_msg']) ?></textarea>
+                            <label><?= i18n_r(GSPS_SLUG . '/lang_Completion_Message') ?></label>
+                            <textarea name="completion_msg" class="gsps-textarea" rows="3" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_Completion') ?>"><?= htmlspecialchars($survey['completion_msg']) ?></textarea>
                         </div>
                     </div>
                 </div>
 
                 <div class="gsps-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-                        <h4 style="margin:0;">Questionnaire Builder</h4>
-                        <button type="button" class="gsps-btn gsps-btn-secondary gsps-btn-sm" onclick="gspsOpenAddQuestionModal()">+ Add Question</button>
+                        <h4 style="margin:0;"><?= i18n_r(GSPS_SLUG . '/lang_Questionnaire_Builder') ?></h4>
+                        <button type="button" class="gsps-btn gsps-btn-secondary gsps-btn-sm" onclick="gspsOpenAddQuestionModal()">+ <?= i18n_r(GSPS_SLUG . '/lang_Add_Question') ?></button>
                     </div>
                     <div id="gsps-questions-container" class="gsps-questions-list"></div>
                 </div>
@@ -200,10 +200,10 @@ foreach ($survey['questions'] as $q) {
 
             <div class="gsps-col-side">
                 <div class="gsps-panel">
-                    <h4 style="margin-bottom:1rem;">Configuration</h4>
+                    <h4 style="margin-bottom:1rem;"><?= i18n_r(GSPS_SLUG . '/lang_Configuration') ?></h4>
                     
                     <div class="gsps-field">
-                        <label>Publication Status</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Publication_Status') ?></label>
                         <select name="status" class="gsps-select">
                             <option value="active" <?= $survey['status'] === 'active' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Status_Active') ?></option>
                             <option value="draft" <?= $survey['status'] === 'draft' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Status_Draft') ?></option>
@@ -213,32 +213,32 @@ foreach ($survey['questions'] as $q) {
                     </div>
 
                     <div class="gsps-field">
-                        <label>Submission Restriction</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Submission_Restriction') ?></label>
                         <select name="restrict_mode" class="gsps-select">
-                            <option value="cookie" <?= $survey['restrict_mode'] === 'cookie' ? 'selected' : '' ?>>Browser Cookie (Recommended)</option>
-                            <option value="ip" <?= $survey['restrict_mode'] === 'ip' ? 'selected' : '' ?>>Salted IP Hash</option>
-                            <option value="session" <?= $survey['restrict_mode'] === 'session' ? 'selected' : '' ?>>Browser Session Only</option>
-                            <option value="none" <?= $survey['restrict_mode'] === 'none' ? 'selected' : '' ?>>None (Unlimited Submissions)</option>
+                            <option value="cookie" <?= $survey['restrict_mode'] === 'cookie' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Browser_Cookie') ?></option>
+                            <option value="ip" <?= $survey['restrict_mode'] === 'ip' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_IP_Hash') ?></option>
+                            <option value="session" <?= $survey['restrict_mode'] === 'session' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Session_Only') ?></option>
+                            <option value="none" <?= $survey['restrict_mode'] === 'none' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Unlimited_Votes') ?></option>
                         </select>
                     </div>
 
                     <div class="gsps-field">
                         <label class="gsps-checkbox-label">
                             <input type="checkbox" name="show_progress" value="1" <?= $survey['show_progress'] ? 'checked' : '' ?>>
-                            Display Progress Bar
+                            <?= i18n_r(GSPS_SLUG . '/lang_Display_Progress_Bar') ?>
                         </label>
                     </div>
 
                     <hr style="border:0;border-top:1px solid #e2e8f0;margin:1.25rem 0;">
 
-                    <h4 style="margin-bottom:1rem;">Scheduling (UTC)</h4>
+                    <h4 style="margin-bottom:1rem;"><?= i18n_r(GSPS_SLUG . '/lang_Scheduling_UTC') ?></h4>
                     <div class="gsps-field">
-                        <label>Start Date/Time (Optional)</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Start_Date_Time') ?></label>
                         <input type="datetime-local" name="start_time" class="gsps-input" value="<?= $survey['start_time'] ? date('Y-m-d\TH:i', (int)$survey['start_time']) : '' ?>">
                     </div>
 
                     <div class="gsps-field">
-                        <label>End Date/Time (Optional)</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_End_Date_Time') ?></label>
                         <input type="datetime-local" name="end_time" class="gsps-input" value="<?= $survey['end_time'] ? date('Y-m-d\TH:i', (int)$survey['end_time']) : '' ?>">
                     </div>
 
@@ -256,58 +256,58 @@ foreach ($survey['questions'] as $q) {
 <div id="gsps-q-modal" class="gsps-modal-backdrop" onclick="if(event.target===this) gspsCloseQuestionModal();">
     <div class="gsps-modal-content">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-            <h3 id="gsps-q-modal-title" style="margin:0;font-size:1.25rem;font-weight:700;">Add Question</h3>
+            <h3 id="gsps-q-modal-title" style="margin:0;font-size:1.25rem;font-weight:700;"><?= i18n_r(GSPS_SLUG . '/lang_Add_Question') ?></h3>
             <button type="button" class="gsps-modal-close-x" onclick="gspsCloseQuestionModal()" aria-label="Close">&times;</button>
         </div>
         
         <div class="gsps-field">
-            <label>Question Type</label>
+            <label><?= i18n_r(GSPS_SLUG . '/lang_Question_Type') ?></label>
             <select id="gsps-qtype-select" class="gsps-select" onchange="gspsHandleQTypeChange(this.value)">
-                <option value="radio">Single-choice (Radio buttons)</option>
-                <option value="checkbox">Multiple-choice (Checkboxes)</option>
-                <option value="select">Dropdown Menu (Select)</option>
-                <option value="text">Short Text</option>
-                <option value="textarea">Long Text (Paragraph)</option>
-                <option value="numeric">Numeric Answer</option>
-                <option value="email">Email Address</option>
-                <option value="yes_no">Yes / No</option>
-                <option value="rating">Rating Scale</option>
-                <option value="star">Star Rating</option>
-                <option value="linear_scale">Linear Scale</option>
-                <option value="date">Date Selection</option>
+                <option value="radio"><?= i18n_r(GSPS_SLUG . '/lang_Type_Radio') ?></option>
+                <option value="checkbox"><?= i18n_r(GSPS_SLUG . '/lang_Type_Checkbox') ?></option>
+                <option value="select"><?= i18n_r(GSPS_SLUG . '/lang_Type_Select') ?></option>
+                <option value="text"><?= i18n_r(GSPS_SLUG . '/lang_Type_Short_Text') ?></option>
+                <option value="textarea"><?= i18n_r(GSPS_SLUG . '/lang_Type_Long_Text') ?></option>
+                <option value="numeric"><?= i18n_r(GSPS_SLUG . '/lang_Type_Numeric') ?></option>
+                <option value="email"><?= i18n_r(GSPS_SLUG . '/lang_Type_Email') ?></option>
+                <option value="yes_no"><?= i18n_r(GSPS_SLUG . '/lang_Type_Yes_No') ?></option>
+                <option value="rating"><?= i18n_r(GSPS_SLUG . '/lang_Type_Rating') ?></option>
+                <option value="star"><?= i18n_r(GSPS_SLUG . '/lang_Type_Star') ?></option>
+                <option value="linear_scale"><?= i18n_r(GSPS_SLUG . '/lang_Type_Linear_Scale') ?></option>
+                <option value="date"><?= i18n_r(GSPS_SLUG . '/lang_Type_Date') ?></option>
             </select>
         </div>
 
         <div class="gsps-field">
-            <label>Question Text *</label>
-            <input type="text" id="gsps-qtext-input" class="gsps-input" placeholder="e.g. How satisfied are you with our service?">
+            <label><?= i18n_r(GSPS_SLUG . '/lang_Question_Text') ?> *</label>
+            <input type="text" id="gsps-qtext-input" class="gsps-input" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_Question_Text') ?>">
         </div>
 
         <div class="gsps-field">
-            <label>Help / Hint Text</label>
-            <input type="text" id="gsps-qhelp-input" class="gsps-input" placeholder="Additional guidance for the respondent...">
+            <label><?= i18n_r(GSPS_SLUG . '/lang_Help_Hint_Text') ?></label>
+            <input type="text" id="gsps-qhelp-input" class="gsps-input" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_Help_Text') ?>">
         </div>
 
         <div class="gsps-field">
             <label class="gsps-checkbox-label">
-                <input type="checkbox" id="gsps-qreq-input"> Mandatory / Required
+                <input type="checkbox" id="gsps-qreq-input"> <?= i18n_r(GSPS_SLUG . '/lang_Mandatory_Required') ?>
             </label>
         </div>
 
         <!-- Dynamic Options Section -->
         <div id="gsps-qmodal-options-wrap" class="gsps-field">
-            <label>Answer Options (One per line)</label>
-            <textarea id="gsps-qoptions-input" class="gsps-textarea" rows="4" placeholder="Option 1&#10;Option 2&#10;Option 3"></textarea>
+            <label><?= i18n_r(GSPS_SLUG . '/lang_Answer_Options_Lines') ?></label>
+            <textarea id="gsps-qoptions-input" class="gsps-textarea" rows="4" placeholder="<?= htmlspecialchars(i18n_r(GSPS_SLUG . '/lang_Placeholder_Options')) ?>"></textarea>
         </div>
 
         <!-- Dynamic Numeric Limits -->
         <div id="gsps-qmodal-numeric-wrap" class="gsps-field-row gsps-field-hidden" style="display:none;">
             <div class="gsps-field" style="flex:1;">
-                <label>Min Value</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Min_Value') ?></label>
                 <input type="number" id="gsps-qminval-input" class="gsps-input">
             </div>
             <div class="gsps-field" style="flex:1;">
-                <label>Max Value</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Max_Value') ?></label>
                 <input type="number" id="gsps-qmaxval-input" class="gsps-input">
             </div>
         </div>
@@ -315,11 +315,11 @@ foreach ($survey['questions'] as $q) {
         <!-- Dynamic Text Limits -->
         <div id="gsps-qmodal-length-wrap" class="gsps-field-row gsps-field-hidden" style="display:none;">
             <div class="gsps-field" style="flex:1;">
-                <label>Min Length</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Min_Length') ?></label>
                 <input type="number" id="gsps-qminlen-input" class="gsps-input">
             </div>
             <div class="gsps-field" style="flex:1;">
-                <label>Max Length</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Max_Length') ?></label>
                 <input type="number" id="gsps-qmaxlen-input" class="gsps-input">
             </div>
         </div>
@@ -327,21 +327,21 @@ foreach ($survey['questions'] as $q) {
         <!-- Dynamic Scale Config -->
         <div id="gsps-qmodal-scale-wrap" class="gsps-field-row gsps-field-hidden" style="display:none;">
             <div class="gsps-field" style="flex:1;">
-                <label>Scale Steps</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Scale_Steps') ?></label>
                 <select id="gsps-qscale-steps" class="gsps-select">
-                    <option value="3">1 to 3</option>
-                    <option value="5" selected>1 to 5</option>
-                    <option value="7">1 to 7</option>
-                    <option value="10">1 to 10</option>
+                    <option value="3"><?= i18n_r(GSPS_SLUG . '/lang_Steps_1_To_3') ?></option>
+                    <option value="5" selected><?= i18n_r(GSPS_SLUG . '/lang_Steps_1_To_5') ?></option>
+                    <option value="7"><?= i18n_r(GSPS_SLUG . '/lang_Steps_1_To_7') ?></option>
+                    <option value="10"><?= i18n_r(GSPS_SLUG . '/lang_Steps_1_To_10') ?></option>
                 </select>
             </div>
             <div class="gsps-field" style="flex:1;">
-                <label>Low Label</label>
-                <input type="text" id="gsps-qscale-low" class="gsps-input" placeholder="e.g. Poor">
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Low_Label') ?></label>
+                <input type="text" id="gsps-qscale-low" class="gsps-input" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_Low') ?>">
             </div>
             <div class="gsps-field" style="flex:1;">
-                <label>High Label</label>
-                <input type="text" id="gsps-qscale-high" class="gsps-input" placeholder="e.g. Excellent">
+                <label><?= i18n_r(GSPS_SLUG . '/lang_High_Label') ?></label>
+                <input type="text" id="gsps-qscale-high" class="gsps-input" placeholder="<?= i18n_r(GSPS_SLUG . '/lang_Placeholder_High') ?>">
             </div>
         </div>
 

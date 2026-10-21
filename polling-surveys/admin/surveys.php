@@ -31,7 +31,7 @@ $surveys = gsps_get_all_surveys();
     <div class="gsps-header-bar">
         <div>
             <h3><svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path fill="#4172d2" d="M8 9.75A.75.75 0 0 1 8.75 9h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 8 9.75M9.75 12A1.75 1.75 0 0 0 8 13.75v2.5c0 .966.784 1.75 1.75 1.75h4.5A1.75 1.75 0 0 0 16 16.25v-2.5A1.75 1.75 0 0 0 14.25 12zm-.25 1.75a.25.25 0 0 1 .25-.25h4.5a.25.25 0 0 1 .25.25v2.5a.25.25 0 0 1-.25.25h-4.5a.25.25 0 0 1-.25-.25zM13.75 2a2.25 2.25 0 0 1 2.236 2.002V4h1.764A2.25 2.25 0 0 1 20 6.25v13.5A2.25 2.25 0 0 1 17.75 22H6.25A2.25 2.25 0 0 1 4 19.75V6.25A2.25 2.25 0 0 1 6.25 4h1.764a2.25 2.25 0 0 1 2.236-2zm2.245 2.096L16 4.25q0-.078-.005-.154M13.75 6.5h-3.5c-.78 0-1.467-.397-1.871-1H6.25a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75h11.5a.75.75 0 0 0 .75-.75V6.25a.75.75 0 0 0-.75-.75h-2.129c-.404.603-1.091 1-1.871 1m0-3h-3.5a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5"/></svg> <?= i18n_r(GSPS_SLUG . '/lang_Surveys') ?></h3>
-            <p class="gsps-header-subtitle">Design multi-question surveys, view analytics, and export response spreadsheets.</p>
+            <p class="gsps-header-subtitle"><?= i18n_r(GSPS_SLUG . '/lang_Survey_Subtitle') ?></p>
         </div>
         <div class="gsps-nav-links">
             <a href="load.php?id=<?= GSPS_SLUG ?>&view=dashboard"><?= i18n_r(GSPS_SLUG . '/lang_Dashboard') ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none"/><path fill="currentColor" d="M5.75 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m.75 1.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M10.25 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m-1.5-.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M8 10.5A.75.75 0 1 0 8 9a.75.75 0 0 0 0 1.5M6.5 1a1.5 1.5 0 0 0-1.415 1H4.5A1.5 1.5 0 0 0 3 3.5v10A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 11.5 2h-.585A1.5 1.5 0 0 0 9.5 1zM6 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M4.5 3h.585A1.5 1.5 0 0 0 6.5 4h3a1.5 1.5 0 0 0 1.415-1h.585a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5"/></svg></a>
@@ -50,24 +50,24 @@ $surveys = gsps_get_all_surveys();
             <table class="gsps-table">
                 <thead>
                     <tr>
-                        <th style="width:50px;">ID</th>
-                        <th>Survey Title</th>
-                        <th>Status</th>
-                        <th>Questions</th>
-                        <th>Responses</th>
-                        <th>Embed Code</th>
-                        <th style="text-align:right;">Actions</th>
+                        <th style="width:50px;"><?= i18n_r(GSPS_SLUG . '/lang_ID') ?></th>
+                        <th><?= i18n_r(GSPS_SLUG . '/lang_Survey_Title') ?></th>
+                        <th><?= i18n_r(GSPS_SLUG . '/lang_Status') ?></th>
+                        <th><?= i18n_r(GSPS_SLUG . '/lang_Questions') ?></th>
+                        <th><?= i18n_r(GSPS_SLUG . '/lang_Responses') ?></th>
+                        <th><?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?></th>
+                        <th style="text-align:right;"><?= i18n_r(GSPS_SLUG . '/lang_Actions') ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($surveys)): ?>
                     <tr>
                         <td colspan="7" class="gsps-empty-row">
-                            No surveys created yet. Click "+ Create Survey" to design your first questionnaire.
+                            <?= i18n_r(GSPS_SLUG . '/lang_No_Surveys_Created') ?>
                         </td>
                     </tr>
                     <?php else: ?>
-                        <?php foreach ($surveys as $s): 
+                        <?php foreach ($surveys as $s):
                             $act_token = gsps_get_token('survey_action_' . $s['id']);
                             $exp_token = gsps_get_token('export_survey_' . $s['id']);
                         ?>
@@ -88,12 +88,12 @@ $surveys = gsps_get_all_surveys();
                             </td>
                             <td><span class="gsps-count-badge"><?= (int)$s['question_count'] ?></span></td>
                             <td><span class="gsps-count-badge" style="background:#e0f2fe;color:#0369a1;"><?= (int)$s['response_count'] ?></span></td>
-                            <td><code class="gsps-code-pill" title="Click to copy" onclick="gspsCopyCode(this)">{survey:<?= $s['id'] ?>}</code></td>
+                            <td><code class="gsps-code-pill" title="<?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?>" onclick="gspsCopyCode(this)">{survey:<?= $s['id'] ?>}</code></td>
                             <td style="text-align:right;">
                                 <div class="gsps-btn-group">
-                                    <a href="?gsps_action=export_csv&survey_id=<?= $s['id'] ?>&token=<?= $exp_token ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm" title="Export CSV" style="font-weight:700;">CSV</a>
+                                    <a href="?gsps_action=export_csv&survey_id=<?= $s['id'] ?>&token=<?= $exp_token ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm" title="<?= i18n_r(GSPS_SLUG . '/lang_Export_CSV') ?>" style="font-weight:700;">CSV</a>
                                     <a href="load.php?id=<?= GSPS_SLUG ?>&view=results&type=survey&item_id=<?= $s['id'] ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Results') ?></a>
-                                    <a href="load.php?id=<?= GSPS_SLUG ?>&view=survey_edit&survey_id=<?= $s['id'] ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Edit_Survey') ?></a>
+                                    <a href="load.php?id=<?= GSPS_SLUG ?>&view=survey_edit&survey_id=<?= $s['id'] ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Edit') ?></a>
 
                                     <?php if ($s['effective_status'] === 'active'): ?>
                                         <a href="load.php?id=<?= GSPS_SLUG ?>&view=surveys&action=close&survey_id=<?= $s['id'] ?>&token=<?= $act_token ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Close') ?></a>

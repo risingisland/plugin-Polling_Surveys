@@ -109,7 +109,7 @@ $poll = $poll_id > 0 ? gsps_get_poll($poll_id) : [
     <div class="gsps-header-bar">
         <div>
             <h3><svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 32 32"><path d="M0 0h32v32H0z" fill="none"/><path fill="#4172d2" d="M10.5 12A1.5 1.5 0 0 0 9 13.5v9a1.5 1.5 0 0 0 3 0v-9a1.5 1.5 0 0 0-1.5-1.5m4 3.5a1.5 1.5 0 0 1 3 0v7a1.5 1.5 0 0 1-3 0zm7 2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-1.5-1.5M19 2c1.306 0 2.418.835 2.83 2h1.67A3.5 3.5 0 0 1 27 7.5v19a3.5 3.5 0 0 1-3.5 3.5h-15A3.5 3.5 0 0 1 5 26.5v-19A3.5 3.5 0 0 1 8.5 4h1.67A3 3 0 0 1 13 2zm-6 2a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2zM8.5 6A1.5 1.5 0 0 0 7 7.5v19A1.5 1.5 0 0 0 8.5 28h15a1.5 1.5 0 0 0 1.5-1.5v-19A1.5 1.5 0 0 0 23.5 6h-1.67A3 3 0 0 1 19 8h-6a3 3 0 0 1-2.83-2z"/></svg> <?= $poll_id > 0 ? i18n_r(GSPS_SLUG . '/lang_Polls_Edit') : i18n_r(GSPS_SLUG . '/lang_Create_Poll') ?></h3>
-            <p class="gsps-header-subtitle">Create and configure voting polls with instant results reporting.</p>
+            <p class="gsps-header-subtitle"><?= i18n_r(GSPS_SLUG . '/lang_Edit_Poll_Desc') ?></p>
         </div>
         <div class="gsps-nav-links">
             <a href="load.php?id=<?= GSPS_SLUG ?>&view=dashboard"><?= i18n_r(GSPS_SLUG . '/lang_Dashboard') ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none"/><path fill="currentColor" d="M5.75 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m.75 1.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M10.25 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m-1.5-.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M8 10.5A.75.75 0 1 0 8 9a.75.75 0 0 0 0 1.5M6.5 1a1.5 1.5 0 0 0-1.415 1H4.5A1.5 1.5 0 0 0 3 3.5v10A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 11.5 2h-.585A1.5 1.5 0 0 0 9.5 1zM6 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M4.5 3h.585A1.5 1.5 0 0 0 6.5 4h3a1.5 1.5 0 0 0 1.415-1h.585a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5"/></svg></a>
@@ -133,17 +133,17 @@ $poll = $poll_id > 0 ? gsps_get_poll($poll_id) : [
             <div class="gsps-col-main">
                 <div class="gsps-card">
                     <div class="gsps-field">
-                        <label>Poll Title *</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Poll_Title') ?> *</label>
                         <input type="text" name="title" class="gsps-input" value="<?= htmlspecialchars($poll['title']) ?>" placeholder="e.g. What is your favorite feature?" required>
                     </div>
 
                     <div class="gsps-field">
-                        <label>Description / Intro (Optional)</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Description_Intro') ?></label>
                         <textarea name="description" class="gsps-textarea" rows="3" placeholder="Brief context for voters..."><?= htmlspecialchars($poll['description']) ?></textarea>
                     </div>
 
                     <div class="gsps-field" style="margin-top:1.5rem;">
-                        <label>Poll Options (Minimum 2) *</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Poll_Options') ?> *</label>
                         <div id="gsps-poll-options-box">
                             <?php foreach ($poll['options'] as $idx => $opt): ?>
                             <div class="gsps-option-row">
@@ -153,16 +153,16 @@ $poll = $poll_id > 0 ? gsps_get_poll($poll_id) : [
                             </div>
                             <?php endforeach; ?>
                         </div>
-                        <button type="button" class="gsps-btn gsps-btn-secondary gsps-btn-sm" onclick="gspsAddOptionRow()" style="margin-top:8px;">+ Add Option</button>
+                        <button type="button" class="gsps-btn gsps-btn-secondary gsps-btn-sm" onclick="gspsAddOptionRow()" style="margin-top:8px;">+ <?= i18n_r(GSPS_SLUG . '/lang_Add_Option') ?></button>
                     </div>
 
                     <div class="gsps-field-row" style="margin-top:1.5rem;">
                         <div class="gsps-field" style="flex:1;">
-                            <label>Message Before Opening (Scheduled)</label>
+                            <label><?= i18n_r(GSPS_SLUG . '/lang_Message_Before') ?></label>
                             <input type="text" name="msg_before" class="gsps-input" value="<?= htmlspecialchars($poll['msg_before']) ?>" placeholder="e.g. Voting begins shortly.">
                         </div>
                         <div class="gsps-field" style="flex:1;">
-                            <label>Message After Closing</label>
+                            <label><?= i18n_r(GSPS_SLUG . '/lang_Message_After') ?></label>
                             <input type="text" name="msg_after" class="gsps-input" value="<?= htmlspecialchars($poll['msg_after']) ?>" placeholder="e.g. This poll is now closed.">
                         </div>
                     </div>
@@ -171,10 +171,10 @@ $poll = $poll_id > 0 ? gsps_get_poll($poll_id) : [
 
             <div class="gsps-col-side">
                 <div class="gsps-panel">
-                    <h4 style="margin-bottom:1rem;">Configuration</h4>
+                    <h4 style="margin-bottom:1rem;"><?= i18n_r(GSPS_SLUG . '/lang_Configuration') ?></h4>
                     
                     <div class="gsps-field">
-                        <label>Publication Status</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Publication_Status') ?></label>
                         <select name="status" class="gsps-select">
                             <option value="active" <?= $poll['status'] === 'active' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Status_Active') ?></option>
                             <option value="draft" <?= $poll['status'] === 'draft' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Status_Draft') ?></option>
@@ -184,46 +184,46 @@ $poll = $poll_id > 0 ? gsps_get_poll($poll_id) : [
                     </div>
 
                     <div class="gsps-field">
-                        <label>Voting Restriction</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Voting_Restriction') ?></label>
                         <select name="restrict_mode" class="gsps-select">
-                            <option value="cookie" <?= $poll['restrict_mode'] === 'cookie' ? 'selected' : '' ?>>Browser Cookie (Recommended)</option>
-                            <option value="ip" <?= $poll['restrict_mode'] === 'ip' ? 'selected' : '' ?>>Salted IP Hash</option>
-                            <option value="session" <?= $poll['restrict_mode'] === 'session' ? 'selected' : '' ?>>Browser Session Only</option>
-                            <option value="none" <?= $poll['restrict_mode'] === 'none' ? 'selected' : '' ?>>None (Unlimited Votes)</option>
+                            <option value="cookie" <?= $poll['restrict_mode'] === 'cookie' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Browser_Cookie') ?></option>
+                            <option value="ip" <?= $poll['restrict_mode'] === 'ip' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_IP_Hash') ?></option>
+                            <option value="session" <?= $poll['restrict_mode'] === 'session' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Session_Only') ?></option>
+                            <option value="none" <?= $poll['restrict_mode'] === 'none' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Unlimited_Votes') ?></option>
                         </select>
                     </div>
 
                     <div class="gsps-field">
-                        <label>Results Visibility</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Results_Visibility') ?></label>
                         <select name="results_visibility" class="gsps-select">
-                            <option value="after_vote" <?= $poll['results_visibility'] === 'after_vote' ? 'selected' : '' ?>>Visible After Voting</option>
-                            <option value="public" <?= $poll['results_visibility'] === 'public' ? 'selected' : '' ?>>Always Publicly Visible</option>
-                            <option value="after_close" <?= $poll['results_visibility'] === 'after_close' ? 'selected' : '' ?>>Only After Poll Closes</option>
+                            <option value="after_vote" <?= $poll['results_visibility'] === 'after_vote' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Visible_After') ?></option>
+                            <option value="public" <?= $poll['results_visibility'] === 'public' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_Publicly_Visible') ?></option>
+                            <option value="after_close" <?= $poll['results_visibility'] === 'after_close' ? 'selected' : '' ?>><?= i18n_r(GSPS_SLUG . '/lang_After_Poll_Closes') ?></option>
                         </select>
                     </div>
 
                     <div class="gsps-field">
                         <label class="gsps-checkbox-label">
                             <input type="checkbox" name="allow_multiple" id="gsps-allow-multiple" value="1" <?= $poll['allow_multiple'] ? 'checked' : '' ?> onchange="document.getElementById('gsps-max-choices-wrap').style.display = this.checked ? 'block' : 'none';">
-                            Allow Multiple Choices
+                            <?= i18n_r(GSPS_SLUG . '/lang_Multiple_Choices') ?>
                         </label>
                     </div>
 
                     <div class="gsps-field" id="gsps-max-choices-wrap" style="<?= $poll['allow_multiple'] ? '' : 'display:none;' ?>">
-                        <label>Max Selectable Choices</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Max_Selectable') ?></label>
                         <input type="number" name="max_choices" class="gsps-input" min="1" max="50" value="<?= (int)$poll['max_choices'] ?>">
                     </div>
 
                     <hr style="border:0;border-top:1px solid #e2e8f0;margin:1.25rem 0;">
 
-                    <h4 style="margin-bottom:1rem;">Scheduling (UTC)</h4>
+                    <h4 style="margin-bottom:1rem;"><?= i18n_r(GSPS_SLUG . '/lang_Scheduling_UTC') ?></h4>
                     <div class="gsps-field">
-                        <label>Start Date/Time (Optional)</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_Start_Date_Time') ?></label>
                         <input type="datetime-local" name="start_time" class="gsps-input" value="<?= $poll['start_time'] ? date('Y-m-d\TH:i', (int)$poll['start_time']) : '' ?>">
                     </div>
 
                     <div class="gsps-field">
-                        <label>End Date/Time (Optional)</label>
+                        <label><?= i18n_r(GSPS_SLUG . '/lang_End_Date_Time') ?></label>
                         <input type="datetime-local" name="end_time" class="gsps-input" value="<?= $poll['end_time'] ? date('Y-m-d\TH:i', (int)$poll['end_time']) : '' ?>">
                     </div>
 

@@ -31,7 +31,7 @@ $polls = gsps_get_all_polls();
     <div class="gsps-header-bar">
         <div>
             <h3><svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 32 32"><path d="M0 0h32v32H0z" fill="none"/><path fill="#4172d2" d="M10.5 12A1.5 1.5 0 0 0 9 13.5v9a1.5 1.5 0 0 0 3 0v-9a1.5 1.5 0 0 0-1.5-1.5m4 3.5a1.5 1.5 0 0 1 3 0v7a1.5 1.5 0 0 1-3 0zm7 2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-1.5-1.5M19 2c1.306 0 2.418.835 2.83 2h1.67A3.5 3.5 0 0 1 27 7.5v19a3.5 3.5 0 0 1-3.5 3.5h-15A3.5 3.5 0 0 1 5 26.5v-19A3.5 3.5 0 0 1 8.5 4h1.67A3 3 0 0 1 13 2zm-6 2a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2zM8.5 6A1.5 1.5 0 0 0 7 7.5v19A1.5 1.5 0 0 0 8.5 28h15a1.5 1.5 0 0 0 1.5-1.5v-19A1.5 1.5 0 0 0 23.5 6h-1.67A3 3 0 0 1 19 8h-6a3 3 0 0 1-2.83-2z"/></svg> <?= i18n_r(GSPS_SLUG . '/lang_Polls') ?></h3>
-            <p class="gsps-header-subtitle">Manage single-choice and multiple-choice voting polls.</p>
+            <p class="gsps-header-subtitle"><?= i18n_r(GSPS_SLUG . '/lang_Polls') ?></p>
         </div>
         <div class="gsps-nav-links">
             <a href="load.php?id=<?= GSPS_SLUG ?>&view=dashboard"><?= i18n_r(GSPS_SLUG . '/lang_Dashboard') ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none"/><path fill="currentColor" d="M5.75 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m.75 1.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M10.25 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m-1.5-.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M8 10.5A.75.75 0 1 0 8 9a.75.75 0 0 0 0 1.5M6.5 1a1.5 1.5 0 0 0-1.415 1H4.5A1.5 1.5 0 0 0 3 3.5v10A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 11.5 2h-.585A1.5 1.5 0 0 0 9.5 1zM6 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M4.5 3h.585A1.5 1.5 0 0 0 6.5 4h3a1.5 1.5 0 0 0 1.415-1h.585a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5"/></svg></a>
@@ -49,20 +49,20 @@ $polls = gsps_get_all_polls();
         <table class="gsps-table">
             <thead>
                 <tr>
-                    <th style="width:60px;">ID</th>
-                    <th>Title & Description</th>
-                    <th>Status</th>
-                    <th>Votes</th>
-                    <th>Embed Code</th>
-                    <th>Created</th>
-                    <th style="text-align:right;">Actions</th>
+                    <th style="width:60px;"><?= i18n_r(GSPS_SLUG . '/lang_ID') ?></th>
+                    <th><?= i18n_r(GSPS_SLUG . '/lang_Title_Description') ?></th>
+                    <th><?= i18n_r(GSPS_SLUG . '/lang_Status') ?></th>
+                    <th><?= i18n_r(GSPS_SLUG . '/lang_Votes') ?></th>
+                    <th><?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?></th>
+                    <th><?= i18n_r(GSPS_SLUG . '/lang_Created') ?></th>
+                    <th style="text-align:right;"><?= i18n_r(GSPS_SLUG . '/lang_Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($polls)): ?>
                 <tr>
                     <td colspan="7" class="gsps-empty-row">
-                        No polls created yet. Click "+ Create Poll" to get started.
+                        <?= i18n_r(GSPS_SLUG . '/lang_No_Polls_Created') ?>
                     </td>
                 </tr>
                 <?php else: ?>
@@ -90,7 +90,7 @@ $polls = gsps_get_all_polls();
                         <td style="text-align:right;">
                             <div class="gsps-btn-group">
                                 <a href="load.php?id=<?= GSPS_SLUG ?>&view=results&type=poll&item_id=<?= $p['id'] ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Results') ?></a>
-                                <a href="load.php?id=<?= GSPS_SLUG ?>&view=poll_edit&poll_id=<?= $p['id'] ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Edit_Poll') ?></a>
+                                <a href="load.php?id=<?= GSPS_SLUG ?>&view=poll_edit&poll_id=<?= $p['id'] ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Edit') ?></a>
                                 
                                 <?php if ($p['effective_status'] === 'active'): ?>
                                     <a href="load.php?id=<?= GSPS_SLUG ?>&view=polls&action=close&poll_id=<?= $p['id'] ?>&token=<?= $act_token ?>" class="gsps-btn gsps-btn-secondary gsps-btn-sm"><?= i18n_r(GSPS_SLUG . '/lang_Close') ?></a>

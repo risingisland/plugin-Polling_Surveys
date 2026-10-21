@@ -29,7 +29,7 @@ $db_size = file_exists($db_path) ? round(filesize($db_path) / 1024, 2) . ' KB' :
     <div class="gsps-header-bar">
         <div>
             <h3><svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path fill="#4172d2" d="M13.75 2a2.25 2.25 0 0 1 2.236 2h1.764A2.25 2.25 0 0 1 20 6.25v5.248a6.5 6.5 0 0 0-1.5-.422V6.25a.75.75 0 0 0-.75-.75h-2.129c-.404.603-1.091 1-1.871 1h-3.5c-.78 0-1.467-.397-1.871-1H6.25a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75h5.482A6.5 6.5 0 0 0 12.81 22H6.25A2.25 2.25 0 0 1 4 19.75V6.25A2.25 2.25 0 0 1 6.25 4h1.764a2.25 2.25 0 0 1 2.236-2zm2.24 2.032L15.986 4zm.005.064L16 4.25q0-.084-.006-.166zM13.75 3.5h-3.5a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5m.528 10.476a2 2 0 0 1-1.441 2.496l-.584.144a5.7 5.7 0 0 0 .006 1.807l.54.13a2 2 0 0 1 1.45 2.51l-.187.632c.44.386.94.699 1.484.922l.494-.52a2 2 0 0 1 2.899.001l.498.525a5.3 5.3 0 0 0 1.483-.913l-.198-.686a2 2 0 0 1 1.441-2.496l.584-.144a5.7 5.7 0 0 0-.006-1.808l-.54-.13a2 2 0 0 1-1.45-2.51l.187-.63a5.3 5.3 0 0 0-1.484-.922l-.493.518a2 2 0 0 1-2.9 0l-.498-.525c-.544.22-1.044.53-1.483.912zM17.5 19c-.8 0-1.45-.672-1.45-1.5S16.7 16 17.5 16s1.45.672 1.45 1.5S18.3 19 17.5 19"/></svg> <?= i18n_r(GSPS_SLUG . '/lang_Settings') ?></h3>
-            <p class="gsps-header-subtitle">Global configuration, rate-limits, database diagnostics, and embed reference.</p>
+            <p class="gsps-header-subtitle"><?= i18n_r(GSPS_SLUG . '/lang_Settings_Subtitle') ?></p>
         </div>
         <div class="gsps-nav-links">
             <a href="load.php?id=<?= GSPS_SLUG ?>&view=dashboard"><?= i18n_r(GSPS_SLUG . '/lang_Dashboard') ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1.2em" height="1.2em" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none"/><path fill="currentColor" d="M5.75 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m.75 1.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M10.25 8a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m-1.5-.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M8 10.5A.75.75 0 1 0 8 9a.75.75 0 0 0 0 1.5M6.5 1a1.5 1.5 0 0 0-1.415 1H4.5A1.5 1.5 0 0 0 3 3.5v10A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 11.5 2h-.585A1.5 1.5 0 0 0 9.5 1zM6 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M4.5 3h.585A1.5 1.5 0 0 0 6.5 4h3a1.5 1.5 0 0 0 1.415-1h.585a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5"/></svg></a>
@@ -56,23 +56,23 @@ $db_size = file_exists($db_path) ? round(filesize($db_path) / 1024, 2) . ' KB' :
 
     <!-- 1. General Options -->
     <div class="gsps-card" style="margin-bottom:1.5rem;">
-        <h4 style="margin-bottom:1.25rem;">General Options</h4>
+        <h4 style="margin-bottom:1.25rem;"><?= i18n_r(GSPS_SLUG . '/lang_General_Options') ?></h4>
         <form method="POST" action="load.php?id=<?= GSPS_SLUG ?>&view=settings">
             <input type="hidden" name="gsps_token" value="<?= gsps_get_token('gsps_save_settings') ?>">
 
             <div class="gsps-field">
-                <label>Administration Time Zone</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Admin_Timezone') ?></label>
                 <input type="text" name="timezone" class="gsps-input" value="<?= htmlspecialchars($current_tz) ?>" style="max-width:420px;">
                 <p class="gsps-help-text" style="color:var(--gsps-muted);font-size:0.85rem;margin-top:4px;">
-                    Standard PHP timezone identifier (e.g. <code>UTC</code>, <code>America/New_York</code>, <code>Europe/London</code>).
+                    <?= i18n_r(GSPS_SLUG . '/lang_Admin_Timezone_Desc') ?>
                 </p>
             </div>
 
             <div class="gsps-field">
-                <label>Submission Rate Limit Window (Seconds)</label>
+                <label><?= i18n_r(GSPS_SLUG . '/lang_Rate_Limit_Window') ?></label>
                 <input type="number" name="rate_limit_seconds" class="gsps-input" min="1" max="300" value="<?= $current_rl ?>" style="max-width:200px;">
                 <p class="gsps-help-text" style="color:var(--gsps-muted);font-size:0.85rem;margin-top:4px;">
-                    Cooldown period required between consecutive submissions from the same salted IP hash to mitigate automated flooding.
+                    <?= i18n_r(GSPS_SLUG . '/lang_Rate_Limit_Desc') ?>
                 </p>
             </div>
 
@@ -84,65 +84,65 @@ $db_size = file_exists($db_path) ? round(filesize($db_path) / 1024, 2) . ' KB' :
 
     <!-- 2. Diagnostics & Storage -->
     <div class="gsps-card" style="margin-bottom:1.5rem;">
-        <h4 style="margin-bottom:1.25rem;">Diagnostics & Storage</h4>
+        <h4 style="margin-bottom:1.25rem;"><?= i18n_r(GSPS_SLUG . '/lang_Diagnostics_Storage') ?></h4>
         <div style="font-size:0.9rem;line-height:2;">
-            <div><strong>Database Engine:</strong> SQLite 3 (PDO_SQLITE Driver)</div>
-            <div><strong>Database Location:</strong> <code class="gsps-code-pill" style="word-break:break-all;white-space:normal;"><?= htmlspecialchars($db_path) ?></code></div>
-            <div><strong>Current File Size:</strong> <?= $db_size ?></div>
-            <div><strong>Storage Health:</strong> <span class="gsps-badge gsps-badge-active">Active & Protected</span></div>
-            <div><strong>Permissions:</strong> Directory writable, WAL journal mode enabled.</div>
+            <div><strong><?= i18n_r(GSPS_SLUG . '/lang_Database_Engine') ?>:</strong> <?= i18n_r(GSPS_SLUG . '/lang_SQLite_Driver') ?></div>
+            <div><strong><?= i18n_r(GSPS_SLUG . '/lang_Database_Location') ?>:</strong> <code class="gsps-code-pill" style="word-break:break-all;white-space:normal;"><?= htmlspecialchars($db_path) ?></code></div>
+            <div><strong><?= i18n_r(GSPS_SLUG . '/lang_Current_File_Size') ?>:</strong> <?= $db_size ?></div>
+            <div><strong><?= i18n_r(GSPS_SLUG . '/lang_Storage_Health') ?>:</strong> <span class="gsps-badge gsps-badge-active"><?= i18n_r(GSPS_SLUG . '/lang_Active_Protected') ?></span></div>
+            <div><strong><?= i18n_r(GSPS_SLUG . '/lang_Permissions') ?>:</strong> <?= i18n_r(GSPS_SLUG . '/lang_Permissions_Desc') ?></div>
         </div>
     </div>
 
     <!-- 3. Embed & Usage Guide -->
     <div class="gsps-card">
-        <h4 style="margin-bottom:1.25rem;">Embed & Usage Guide</h4>
+        <h4 style="margin-bottom:1.25rem;"><?= i18n_r(GSPS_SLUG . '/lang_Embed_Usage_Guide') ?></h4>
         <p style="color:var(--gsps-muted);font-size:0.9rem;margin-bottom:1.25rem;">
-            You can embed any poll or survey into your pages using shortcodes or directly into your site theme templates via PHP helper functions.
+            <?= i18n_r(GSPS_SLUG . '/lang_Embed_Guide_Desc') ?>
         </p>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem;">
             <!-- Page Shortcodes -->
             <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:1.25rem;">
-                <h5 style="margin:0 0 0.5rem 0;font-size:0.95rem;color:#0f172a;">Page Content Shortcodes</h5>
+                <h5 style="margin:0 0 0.5rem 0;font-size:0.95rem;color:#0f172a;"><?= i18n_r(GSPS_SLUG . '/lang_Page_Content_Shortcodes') ?></h5>
                 <p style="font-size:0.85rem;color:var(--gsps-muted);margin:0 0 0.75rem 0;">
-                    Paste directly into the page content editor (WYSIWYG/CKEditor or Markdown):
+                    <?= i18n_r(GSPS_SLUG . '/lang_Page_Shortcodes_Desc') ?>
                 </p>
                 <div style="display:flex;flex-direction:column;gap:0.5rem;">
                     <div>
-                        <span style="font-size:0.8rem;font-weight:600;color:#334155;">Embed Poll:</span><br>
-                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="Click to copy">{poll:ID}</code>
-                        <span style="font-size:0.75rem;color:var(--gsps-muted);margin-left:6px;">e.g. <code>{poll:1}</code></span>
+                        <span style="font-size:0.8rem;font-weight:600;color:#334155;"><?= i18n_r(GSPS_SLUG . '/lang_Embed_Poll') ?>:</span><br>
+                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="<?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?>">{poll:ID}</code>
+                        <span style="font-size:0.75rem;color:var(--gsps-muted);margin-left:6px;"><?= i18n_r(GSPS_SLUG . '/lang_Eg') ?> <code>{poll:1}</code></span>
                     </div>
                     <div>
-                        <span style="font-size:0.8rem;font-weight:600;color:#334155;">Embed Survey:</span><br>
-                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="Click to copy">{survey:ID}</code>
-                        <span style="font-size:0.75rem;color:var(--gsps-muted);margin-left:6px;">e.g. <code>{survey:2}</code></span>
+                        <span style="font-size:0.8rem;font-weight:600;color:#334155;"><?= i18n_r(GSPS_SLUG . '/lang_Embed_Survey') ?>:</span><br>
+                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="<?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?>">{survey:ID}</code>
+                        <span style="font-size:0.75rem;color:var(--gsps-muted);margin-left:6px;"><?= i18n_r(GSPS_SLUG . '/lang_Eg') ?> <code>{survey:2}</code></span>
                     </div>
                 </div>
             </div>
 
             <!-- Theme Template Tags -->
             <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:1.25rem;">
-                <h5 style="margin:0 0 0.5rem 0;font-size:0.95rem;color:#0f172a;">Theme Template Functions (PHP)</h5>
+                <h5 style="margin:0 0 0.5rem 0;font-size:0.95rem;color:#0f172a;"><?= i18n_r(GSPS_SLUG . '/lang_Theme_Template_Functions') ?></h5>
                 <p style="font-size:0.85rem;color:var(--gsps-muted);margin:0 0 0.75rem 0;">
-                    Call directly in your active theme template files (e.g. <code>template.php</code>, sidebar, or footer):
+                    <?= i18n_r(GSPS_SLUG . '/lang_Theme_Functions_Desc') ?>
                 </p>
                 <div style="display:flex;flex-direction:column;gap:0.5rem;">
                     <div>
-                        <span style="font-size:0.8rem;font-weight:600;color:#334155;">Insert Poll:</span><br>
-                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="Click to copy">&lt;?php get_poll(1); ?&gt;</code>
+                        <span style="font-size:0.8rem;font-weight:600;color:#334155;"><?= i18n_r(GSPS_SLUG . '/lang_Insert_Poll') ?>:</span><br>
+                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="<?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?>">&lt;?php get_poll(1); ?&gt;</code>
                     </div>
                     <div>
-                        <span style="font-size:0.8rem;font-weight:600;color:#334155;">Insert Survey:</span><br>
-                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="Click to copy">&lt;?php get_survey(1); ?&gt;</code>
+                        <span style="font-size:0.8rem;font-weight:600;color:#334155;"><?= i18n_r(GSPS_SLUG . '/lang_Insert_Survey') ?>:</span><br>
+                        <code class="gsps-code-pill" onclick="gspsCopyCode(this)" title="<?= i18n_r(GSPS_SLUG . '/lang_Embed_Code') ?>">&lt;?php get_survey(1); ?&gt;</code>
                     </div>
                 </div>
             </div>
         </div>
 
         <div style="margin-top:1.25rem;padding:0.85rem 1rem;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;font-size:0.85rem;color:#0369a1;">
-            <strong>Asset Optimization:</strong> Frontend styles and scripts are non-destructive and load via buffer injection only when a valid poll or survey is present on the page.
+            <strong><?= i18n_r(GSPS_SLUG . '/lang_Asset_Optimization') ?>:</strong> <?= i18n_r(GSPS_SLUG . '/lang_Asset_Optimization_Desc') ?>
         </div>
     </div>
 </div>

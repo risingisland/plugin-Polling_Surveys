@@ -29,7 +29,7 @@ $total_responses = array_sum(array_column($surveys, 'response_count'));
     <div class="gsps-metrics-grid">
         <div class="gsps-metric-card gsps-colored">
             <span class="gsps-metric-num"><?= count($polls) ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1em" height="1em" viewBox="0 0 32 32"><path d="M0 0h32v32H0z" fill="none"/><path fill="#4172d2" d="M10.5 12A1.5 1.5 0 0 0 9 13.5v9a1.5 1.5 0 0 0 3 0v-9a1.5 1.5 0 0 0-1.5-1.5m4 3.5a1.5 1.5 0 0 1 3 0v7a1.5 1.5 0 0 1-3 0zm7 2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-1.5-1.5M19 2c1.306 0 2.418.835 2.83 2h1.67A3.5 3.5 0 0 1 27 7.5v19a3.5 3.5 0 0 1-3.5 3.5h-15A3.5 3.5 0 0 1 5 26.5v-19A3.5 3.5 0 0 1 8.5 4h1.67A3 3 0 0 1 13 2zm-6 2a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2zM8.5 6A1.5 1.5 0 0 0 7 7.5v19A1.5 1.5 0 0 0 8.5 28h15a1.5 1.5 0 0 0 1.5-1.5v-19A1.5 1.5 0 0 0 23.5 6h-1.67A3 3 0 0 1 19 8h-6a3 3 0 0 1-2.83-2z"/></svg></span>
-            <span class="gsps-metric-label"><?= i18n_r(GSPS_SLUG . '/lang_Polls') ?> (<?= $active_polls ?> Active)</span>
+            <span class="gsps-metric-label"><?= i18n_r(GSPS_SLUG . '/lang_Polls') ?> (<?= $active_polls ?> <?= i18n_r(GSPS_SLUG . '/lang_Status_Active') ?>)</span>
         </div>
         <div class="gsps-metric-card">
             <span class="gsps-metric-num" style="color:#0284c7;"><?= $total_votes ?> </span>
@@ -38,7 +38,7 @@ $total_responses = array_sum(array_column($surveys, 'response_count'));
 		
         <div class="gsps-metric-card gsps-colored">
             <span class="gsps-metric-num"><?= count($surveys) ?> <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path fill="#4172d2" d="M8 9.75A.75.75 0 0 1 8.75 9h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 8 9.75M9.75 12A1.75 1.75 0 0 0 8 13.75v2.5c0 .966.784 1.75 1.75 1.75h4.5A1.75 1.75 0 0 0 16 16.25v-2.5A1.75 1.75 0 0 0 14.25 12zm-.25 1.75a.25.25 0 0 1 .25-.25h4.5a.25.25 0 0 1 .25.25v2.5a.25.25 0 0 1-.25.25h-4.5a.25.25 0 0 1-.25-.25zM13.75 2a2.25 2.25 0 0 1 2.236 2.002V4h1.764A2.25 2.25 0 0 1 20 6.25v13.5A2.25 2.25 0 0 1 17.75 22H6.25A2.25 2.25 0 0 1 4 19.75V6.25A2.25 2.25 0 0 1 6.25 4h1.764a2.25 2.25 0 0 1 2.236-2zm2.245 2.096L16 4.25q0-.078-.005-.154M13.75 6.5h-3.5c-.78 0-1.467-.397-1.871-1H6.25a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75h11.5a.75.75 0 0 0 .75-.75V6.25a.75.75 0 0 0-.75-.75h-2.129c-.404.603-1.091 1-1.871 1m0-3h-3.5a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5"/></svg></span>
-            <span class="gsps-metric-label"><?= i18n_r(GSPS_SLUG . '/lang_Surveys') ?> (<?= $active_surveys ?> Active)</span>
+            <span class="gsps-metric-label"><?= i18n_r(GSPS_SLUG . '/lang_Surveys') ?> (<?= $active_surveys ?> <?= i18n_r(GSPS_SLUG . '/lang_Status_Active') ?>)</span>
         </div>
         <div class="gsps-metric-card">
             <span class="gsps-metric-num" style="color:#0284c7;"><?= $total_responses ?></span>

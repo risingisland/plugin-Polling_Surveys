@@ -658,3 +658,6 @@
     background: #f0f9ff !important;
     box-shadow: 0 0 0 2px var(--gsps-primary) !important;
 }
+
+#gsps-app footer{text-align:center; margin-top: 20px; margin-bottom: -40px;}
+#gsps-app footer a{text-decoration:none!important;}
